@@ -440,7 +440,7 @@ label.l input,label.l select,label.l textarea{display:block;width:100%;min-width
 .main,.card,.team-page,.dash-columns>*{min-width:0}button,.btn,.tab,.ath{touch-action:manipulation;min-height:40px}input,select,textarea{min-height:42px;font-size:16px}
 .session-prescription{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.session-prescription>b,.session-prescription>.hint{display:block}
 .session-prescription-row{display:grid;grid-template-columns:minmax(150px,2fr) repeat(4,minmax(75px,1fr));gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.session-prescription-name{display:flex;flex-direction:column;gap:4px;min-width:0}.session-prescription-name label{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:5px}.session-prescription-name input{width:auto;min-height:0}
-.trend-chart{width:100%;min-width:0}.trend-chart svg{width:100%;height:auto;max-height:150px;overflow:visible}.trend-values{display:flex;justify-content:space-between;gap:5px;color:var(--mute);font-size:11px;overflow:hidden}.evo-large{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.4fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.trend-chart{width:100%;min-width:0}.trend-chart svg{width:100%;height:auto;max-height:150px;overflow:visible}.trend-values{display:flex;justify-content:space-between;gap:5px;color:var(--mute);font-size:11px;overflow:hidden}.evo-large{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.4fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.evo-drop{border-bottom:1px solid var(--line);padding:8px 0}.evo-drop>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:8px 2px}.evo-drop>summary::-webkit-details-marker{display:none}.evo-drop[open]>summary{margin-bottom:4px}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static}.dash-columns{grid-template-columns:1fr}.team-people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wrap{display:flex;flex-direction:column;padding:10px;gap:12px}.side{width:100%;gap:8px}.main{width:100%;gap:10px}.tabs{display:flex;overflow-x:auto;gap:6px;padding-bottom:5px;scrollbar-width:thin}.tab{flex:0 0 auto;white-space:nowrap}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.step{font-size:11px;padding:7px 2px;overflow-wrap:anywhere}.step b{font-size:17px}.row>*{max-width:100%}.row input,.row select{min-width:0!important}.team-stats,.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-people-grid{grid-template-columns:1fr}.dash-columns{grid-template-columns:1fr}.session-prescription-row{grid-template-columns:repeat(2,minmax(0,1fr))}.session-prescription-name{grid-column:1/-1}.session-prescription-row input{width:100%;min-width:0}.evo-large{grid-template-columns:1fr;gap:6px}.trend-values{font-size:10px}.welcome,.team-heading{align-items:flex-start;gap:12px;flex-direction:column}.welcome .btn,.team-heading .btn{width:100%}.sesform .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sesform .row>*{width:100%;min-width:0!important}.card{padding:12px;border-radius:12px}h1{font-size:26px}h2{font-size:23px}}
 @media(max-width:380px){.team-stats,.dash-grid{grid-template-columns:1fr 1fr}.steps{gap:2px}.step{font-size:10px}.step b{font-size:15px}.session-prescription-row{gap:6px}}
@@ -706,6 +706,23 @@ body.nav-closed .wrap > aside.side{display:none !important}
 
 /* ---- bloque 19 ---- */
 .home-todo{margin:14px 0}.home-todo .agenda-row:last-child{border-bottom:0}.home-todo .section-head{margin-bottom:4px}
+
+.session-history,.evo-master{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;background:var(--card)}
+.session-history>summary,.evo-master>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.session-history>summary::-webkit-details-marker,.evo-master>summary::-webkit-details-marker{display:none}
+.session-history>summary:after,.evo-master>summary:after{content:'＋';color:var(--acc);font-size:20px}
+.session-history[open]>summary:after,.evo-master[open]>summary:after{content:'−'}
+.session-record[hidden]{display:none!important}
+
+.test-name-toggle{border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;text-align:left;padding:0;cursor:pointer}
+.test-name-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.test-history-wrap{padding:8px 0 8px 14px;overflow-x:auto}
+.test-history-row td{background:var(--soft,transparent)}
+.profile-side-field{display:inline-flex;align-items:center;gap:8px;margin-top:8px;max-width:100%;flex-wrap:wrap}
+.profile-side-field select{width:auto;min-width:130px;max-width:100%;margin:0}
+@media(max-width:640px){.profile-side-field{display:flex;width:100%;justify-content:space-between}.profile-side-field select{flex:1;min-width:0}}
+
+.assessment-history{display:inline-block;max-width:100%}.assessment-history>summary{cursor:pointer;color:var(--accent);font-weight:700;list-style-position:inside;overflow-wrap:anywhere}.assessment-history-inner{min-width:280px;padding:8px 0}.assessment-history-inner .tb{font-size:.92em}.assessment-history-inner .tb th,.assessment-history-inner .tb td{white-space:normal}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -1197,34 +1214,58 @@ var PREV_EX={
 function preventionTestsFor(a){return a.profileType==='senior'?[['Timed Up and Go (TUG)','Tiempo para levantarse, caminar 3 m, girar, volver y sentarse; registrar ayudas y observaciones.'],['30-Second Chair Stand','Número de levantamientos completos en 30 segundos desde una silla estable.'],['4-Stage Balance Test','Tiempo y etapa máxima mantenida con apoyo estable cercano.'],['Velocidad de marcha de 4 metros','Tiempo y velocidad en m/s con protocolo constante.'],['Short Physical Performance Battery (SPPB)','Puntuación total y subpruebas de equilibrio, marcha y levantarse de silla.']]:PREV_TESTS[a.sport]||PREV_TESTS['Fútbol'];}
 function preventionExercisesFor(a){return PREV_EX[a.profileType==='senior'?'Persona mayor':a.sport]||PREV_EX['Fútbol'];}
 function defaultPreventionGoal(a){return a.profileType==='senior'?'Mejorar fuerza de miembros inferiores, equilibrio, velocidad de marcha y autonomía en actividades diarias.':'Desarrollar fuerza, control neuromuscular y capacidad funcional para las demandas de '+(a.sport||'su deporte')+', integrando prevención y gestión de cargas.';}
-function exFor(a){
+function exFor(a,phaseOverride){
   if(a&&a.kind==='prevention')return preventionExercisesFor(a).map(function(n){return {n:n,g:a.profileType==='senior'?'Prevención de caídas':'Prevención · '+a.sport}});
-  var f=FAM[a.inj]||'gen',ph=a.phase,side=(INJ[a.inj].r===R3||INJ[a.inj].r===R5)?'up':'lo',out=[];
+  if(!a||!a.inj||!INJ[a.inj])return [];
+  var f=FAM[a.inj]||'gen',ph=Math.max(1,Math.min(5,Number(phaseOverride||a.phase)||1));
+  var side=(INJ[a.inj].r===R3||INJ[a.inj].r===R5)?'up':'lo',out=[],seen={};
+  function add(name,group){var k=norm(name);if(!k||seen[k])return;seen[k]=1;out.push({n:name,g:group});}
+  /* 1) Base clínica: lista específica de lesión y fase. */
   var base=(INJ[a.inj]&&INJ[a.inj].ex&&INJ[a.inj].ex[ph])||((EXB[f]||EXB.gen)[ph-1]||[]);
-  if(!(nosp(a)&&ph>=4))base.forEach(function(n){out.push({n:n,g:'Según la lesión y la fase'})});
-  if(nosp(a)){if(ph>=3)(NSX[side][ph-3]||[]).forEach(function(n){out.push({n:n,g:'Funcionales, sin deporte'})})}
-  else if(ph>=4){var sp=SPX[a.sport]||SPX['Otro'];(sp[side][ph-4]||[]).forEach(function(n){out.push({n:n,g:'Específicos: '+(a.sport||'deporte')})})}
-  if(!nosp(a)&&a.sport&&SPK[a.sport]){
-    var have={},cand=[],rel=FAMM[f];out.forEach(function(e){have[norm(e.n)]=1});
+  base.forEach(function(n){add(n,'Base de la lesión · fase '+ph)});
+  /* 2) Tareas funcionales generales: solo en las fases finales y sin deporte. */
+  if(nosp(a)){
+    if(ph>=3)(NSX[side][ph-3]||[]).forEach(function(n){add(n,'Funcionales · fase '+ph)});
+    return out;
+  }
+  /* 3) Biblioteca: exige coincidencia simultánea de fase, deporte y musculatura
+        relacionada con la familia anatómica de la lesión. No se rellenan huecos
+        con ejercicios genéricos si no hay una coincidencia suficiente. */
+  var gradeText=norm(a.grade||''),gradeIII=/(grado iii|tipo iii|completa|rotura total|grave)/.test(gradeText),
+      sportKey=SPK[a.sport],rel=FAMM[f]||[],candidates=[];
+  /* En lesiones clasificadas como completas/graves no se añaden tareas deportivas
+     de la biblioteca antes de la fase final; la fase no sustituye la autorización clínica. */
+  if(sportKey&&rel.length&&(!gradeIII||ph>=5)){
     libAll().forEach(function(e){
-      if(!e.i||have[norm(e.x)])return;
-      var rg=phRange(e.i[0]);if(!rg||ph<rg[0]||ph>rg[1])return;
-      if(norm(e.i[1]).indexOf(norm(SPK[a.sport]))<0)return;
+      if(!e.i||!e.i[0]||!e.i[1])return;
+      var range=phRange(e.i[0]);
+      if(!range||ph<range[0]||ph>range[1])return;
+      if(norm(e.i[1]).indexOf(norm(sportKey))<0)return;
       if(!sideOk(e,side))return;
-      var sc=0;if(rel)rel.forEach(function(id){sc+=e.m[id]||0});else sc=1;
-      if(sc>0)cand.push({e:e,sc:sc});
+      var muscleScore=0,matched=[];
+      rel.forEach(function(id){var v=e.m[id]||0;if(v>0){muscleScore+=v;matched.push(id)}});
+      /* Umbral deliberadamente conservador: evita asociar un ejercicio al
+         deporte por sí solo si no trabaja la región implicada en la lesión. */
+      if(muscleScore<2||!matched.length)return;
+      candidates.push({e:e,score:muscleScore});
     });
-    cand.sort(function(x,y){return y.sc-x.sc||x.e.x.localeCompare(y.e.x,'es')});
-    cand.slice(0,6).forEach(function(c){out.push({n:c.e.x,g:'De la biblioteca para '+a.sport})});
+    candidates.sort(function(x,y){return y.score-x.score||x.e.x.localeCompare(y.e.x,'es')});
+    candidates.slice(0,6).forEach(function(c){add(c.e.x,'Biblioteca · '+a.sport+' · compatible con región y fase')});
+  }
+  /* 4) Gestos propios del deporte: únicamente fases 4-5. Se conservan como
+        exposición específica supervisada, nunca como sustituto del trabajo lesional. */
+  if(ph>=(gradeIII?5:4)){
+    var sportSet=SPX[a.sport]||SPX['Otro'];
+    (sportSet[side][ph-4]||[]).forEach(function(n){add(n,'Gesto específico · '+a.sport+' · fase '+ph)});
   }
   return out;
 }
-function exHtml(a){
-  var L=exFor(a);if(!L.length)return '';
-  var prev='',rows=L.map(function(e,i){var h=e.g!==prev?'<p class="cat">'+esc(e.g)+'</p>':'';prev=e.g;return h+'<div class="crit"><span>'+esc(e.n)+'</span><span class="row"><button class="btn ghost sm" onclick="fillEx('+i+')">Usar</button><button class="btn ghost sm" onclick="addToRut('+i+')">A la rutina</button></span></div>'}).join('');
-  return '<details class="sugd" ontoggle="S.exo=this.open"'+(S.exo?' open':'')+' style="margin-top:10px"><summary><b>Ejercicios recomendados</b> · '+(a.kind==='prevention'?'prevención':('fase '+a.phase))+(a.sport?' · '+esc(nosp(a)?'sin deporte':a.sport):'')+'</summary><p class="hint">Propuestas orientativas: adapta cada ejercicio al diagnóstico, la fase y la respuesta individual. Respeta las restricciones médicas y los protocolos postoperatorios; la carga y la progresión las decide el profesional responsable.</p>'+rows+'</details>';
+function exHtml(a,phaseOverride){
+  var phase=Math.max(1,Math.min(5,Number(phaseOverride||a.phase)||1)),L=exFor(a,phase);if(!L.length)return '';
+  var prev='',gradeText=norm(a.grade||''),gradeIII=/(grado iii|tipo iii|completa|rotura total|grave)/.test(gradeText),rows=L.map(function(e,i){var h=e.g!==prev?'<p class="cat">'+esc(e.g)+'</p>':'';prev=e.g;return h+'<div class="crit"><span>'+esc(e.n)+'</span><span class="row"><button class="btn ghost sm" onclick="fillEx('+i+','+phase+')">Usar</button><button class="btn ghost sm" onclick="addToRut('+i+','+phase+')">A la rutina</button></span></div>'}).join('');
+  return '<details class="sugd" ontoggle="S.exo=this.open"'+(S.exo?' open':'')+' style="margin-top:10px"><summary><b>Ejercicios recomendados</b> · '+(a.kind==='prevention'?'prevención':('fase '+phase))+(a.sport?' · '+esc(nosp(a)?'sin deporte':a.sport):'')+'</summary><p class="hint">Selección por lesión y fase; la biblioteca añade ejercicios solo cuando coinciden deporte, fase y musculatura relacionada. Los gestos específicos se reservan desde fase 4; si la gravedad está registrada como completa/grave (grado III), se muestran solo en fase 5. Esta regla es conservadora y no equivale a autorización de retorno: comprueba diagnóstico, lado, restricciones médicas, cirugía, criterios funcionales y respuesta a la carga antes de utilizarlos.</p>'+rows+'</details>';
 }
-function fillEx(i){var e=exFor(cur())[i],a=cur(),q=a&&a.kind==='prevention'?$('#psx'):$('#ssx'),l=a&&a.kind==='prevention'?$('#psl'):$('#ssl');if(q){q.value=e.n;if(a&&a.kind==='prevention')libFillPrev(e.n);else libFill(e.n);q.focus()}}
+function fillEx(i,phase){var e=exFor(cur(),phase)[i],a=cur(),phaseField=$('#tk'),q=a&&a.kind==='prevention'?$('#psx'):$('#ssx');if(phaseField){phaseField.value=(phaseField.value?phaseField.value+'\n':'')+e.n;setF('t',phaseField.value);phaseField.focus();return}if(q){q.value=e.n;if(a&&a.kind==='prevention')libFillPrev(e.n);else libFill(e.n);q.focus()}}
 function isBiJump(n){return /cmj|countermovement|squat jump|drop jump|abalakov|salto vertical|salto horizontal|broad jump/i.test(n)&&!/unipodal|una pierna|single|hop|lateral/i.test(n)}
 function measureFor(n){
   if(isBiJump(n))return {m:'single',u:'cm'};
@@ -1256,10 +1297,20 @@ function tres(t){
   return base;
 }
 function trRows(T){
-  return T.map(function(t,i){var df=tdef(t);return '<tr><td>'+esc(t.n)+'<br><span class="hint">'+fd(t.d)+'</span></td><td>'+esc(tres(t))+'</td><td>'+(df==null?'—':'<b>'+df.toFixed(1)+' %</b>')+'</td><td><button class="x" aria-label="Quitar prueba" onclick="delT('+i+')">×</button></td></tr>'}).join('');
+  var groups={};
+  T.forEach(function(t,i){var key=norm(t.n||'');if(!groups[key])groups[key]={name:t.n||'',items:[]};groups[key].items.push({t:t,i:i})});
+  return Object.keys(groups).map(function(key,gi){
+    var g=groups[key],items=g.items.slice().sort(function(a,b){return String(b.t.d||'').localeCompare(String(a.t.d||''))||b.i-a.i});
+    var latest=items[0],t=latest.t,df=tdef(t),id='test-history-'+gi;
+    var old=items.slice(1).map(function(x){var q=x.t,d=tdef(q);return '<tr class="test-history-row"><td>'+esc(q.d?fd(q.d):'sin fecha')+'</td><td>'+esc(tres(q))+(window.qHistoryHtml?qHistoryHtml(q):'')+'</td><td>'+(d==null?'—':'<b>'+d.toFixed(1)+' %</b>')+'</td><td><button class="x" aria-label="Quitar este registro" onclick="delT('+x.i+')">×</button></td></tr>'}).join('');
+    var row='<tr><td><span class="row" style="gap:6px;flex-wrap:nowrap;justify-content:flex-start"><button type="button" class="test-name-toggle" aria-expanded="false" aria-controls="'+id+'" onclick="toggleTestHistory(\''+id+'\',this)">'+esc(g.name)+(old?' <span class="hint">⌄</span>':'')+'</button><button class="btn ghost sm" title="Registrar de nuevo esta prueba" aria-label="Registrar de nuevo '+esc(t.n)+'" onclick="repeatTest('+latest.i+')">+</button></span><br><span class="hint">'+(t.d?fd(t.d):'sin fecha')+'</span></td><td>'+esc(tres(t))+(window.qHistoryHtml?qHistoryHtml(t):'')+'</td><td>'+(df==null?'—':'<b>'+df.toFixed(1)+' %</b>')+'</td><td><button class="x" aria-label="Quitar prueba" onclick="delT('+latest.i+')">×</button></td></tr>';
+    return row+(old?'<tr id="'+id+'" hidden><td colspan="4"><div class="test-history-wrap"><table class="tb"><tr><th>Fecha</th><th>Resultado</th><th>Déficit</th><th></th></tr>'+old+'</table></div></td></tr>':'');
+  }).join('');
 }
+function toggleTestHistory(id,btn){var row=document.getElementById(id);if(!row)return;row.hidden=!row.hidden;btn.setAttribute('aria-expanded',String(!row.hidden));var mark=btn.querySelector('.hint');if(mark)mark.textContent=row.hidden?'⌄':'⌃'}
+
 function testsCard(a,T,evo,sug){
-  return '<div class="card"><h3>Pruebas con valores</h3>'+revBox(a)+(T.length?'<div style="overflow-x:auto"><table class="tb"><tr><th>Prueba</th><th>Resultado</th><th title="(sano − lesionado) ÷ sano">Déficit</th><th></th></tr>'+trRows(T)+'</table></div>':'')+evo+(sug||'')+'<div class="tform" style="margin-top:10px"><div id="t-extra"></div><div class="row"><input id="td" type="date" aria-label="Fecha de la prueba" value="'+iso()+'" style="flex:1;min-width:130px"><input id="tn" aria-label="Prueba" placeholder="Prueba o cuestionario" onchange="document.getElementById(&quot;t-extra&quot;).innerHTML=questionnaireFieldsHtml(this.value);autoJump(this.value)" style="flex:2;min-width:160px"></div><div class="row" style="margin-top:8px"><select id="tm" aria-label="Tipo de registro" onchange="modeUI()" style="flex:1.4;min-width:150px"><option value="pair">Unilateral (sano y lesionado)</option><option value="single">Bilateral (un solo valor)</option><option value="yn">Cumple o no</option></select>'+dirSel('tdir')+'<input id="th" type="number" step="any" aria-label="Valor sano" placeholder="Sano" style="flex:1;min-width:80px"><input id="ti" type="number" step="any" aria-label="Valor lesionado" placeholder="Lesionado" style="flex:1;min-width:80px"><input id="tv" type="number" step="any" aria-label="Valor" placeholder="Valor" style="flex:1;min-width:80px" hidden><select id="tr" aria-label="Resultado" style="flex:1;min-width:150px" hidden><option>Cumple</option><option>Cumple con molestias</option><option>No cumple</option></select><input id="tu" aria-label="Unidad" placeholder="Unidad (N, cm, s…)" style="flex:1;min-width:90px"><button class="btn sm" onclick="addT()">Añadir</button></div><div id="tmore"></div><div class="row mrow-ctl" id="tmctl" style="margin-top:8px"><button type="button" class="btn ghost sm" onclick="addMed()">+ Añadir medición</button><label class="hint">Si repites dirección, guardar <select id="tagg"><option value="avg">la media</option><option value="max">el valor más alto</option><option value="min">el valor más bajo</option></select></label></div></div>'+(S.rehabRefs||'')+'</div>';
+  return '<div class="card"><h3>Pruebas con valores</h3>'+revBox(a)+(T.length?'<div style="overflow-x:auto"><table class="tb"><tr><th>Prueba</th><th>Último resultado</th><th title="(sano − lesionado) ÷ sano">Déficit</th><th></th></tr>'+trRows(T)+'</table></div>':'')+evo+(sug||'')+'<button type="button" class="btn ghost sm" style="margin-top:10px" onclick="openTestForm()">+ Registrar prueba</button><div class="tform" id="test-entry-form" hidden style="margin-top:10px"><div id="t-extra"></div><div class="row"><input id="td" type="date" aria-label="Fecha de la prueba" value="'+iso()+'" style="flex:1;min-width:130px"><input id="tn" aria-label="Prueba" placeholder="Prueba o cuestionario" onchange="document.getElementById(&quot;t-extra&quot;).innerHTML=questionnaireFieldsHtml(this.value);autoJump(this.value)" style="flex:2;min-width:160px"></div><div class="row" style="margin-top:8px"><select id="tm" aria-label="Tipo de registro" onchange="modeUI()" style="flex:1.4;min-width:150px"><option value="pair">Unilateral (sano y lesionado)</option><option value="single">Bilateral (un solo valor)</option><option value="yn">Cumple o no</option></select>'+dirSel('tdir')+'<input id="th" type="number" step="any" aria-label="Valor sano" placeholder="Sano" style="flex:1;min-width:80px"><input id="ti" type="number" step="any" aria-label="Valor lesionado" placeholder="Lesionado" style="flex:1;min-width:80px"><input id="tv" type="number" step="any" aria-label="Valor" placeholder="Valor" style="flex:1;min-width:80px" hidden><select id="tr" aria-label="Resultado" style="flex:1;min-width:150px" hidden><option>Cumple</option><option>Cumple con molestias</option><option>No cumple</option></select><input id="tu" aria-label="Unidad" placeholder="Unidad (N, cm, s…)" style="flex:1;min-width:90px"><button class="btn sm" onclick="addT()">Añadir</button></div><div id="tmore"></div><div class="row mrow-ctl" id="tmctl" style="margin-top:8px"><button type="button" class="btn ghost sm" onclick="addMed()">+ Añadir medición</button><label class="hint">Si repites dirección, guardar <select id="tagg"><option value="avg">la media</option><option value="max">el valor más alto</option><option value="min">el valor más bajo</option></select></label></div></div>'+(S.rehabRefs||'')+'</div>';
 }
 var DIRS=['Frente','Lado','Atrás','Flexión','Extensión','Abducción','Aducción','Rotación interna','Rotación externa','Inclinación'];
 function dirSel(id){return '<select '+(id?'id="'+id+'" ':'')+'class="mdir" aria-label="Dirección" style="flex:1;min-width:130px"><option value="">Sin dirección</option>'+DIRS.map(function(d){return '<option>'+d+'</option>'}).join('')+'</select>'}
@@ -1668,7 +1719,7 @@ function rutLib(i){
   var f=libFind(it.n);libPut({x:it.n,l:it.sr,e:it.e,v:it.v,c:f?f.c:[]});
   save();libUI();flash();
 }
-function addToRut(i){var e=exFor(cur())[i],R=R_(cur()),it={n:e.n,e:'',sr:'',v:''};rutFill(it);R.items.push(it);S.o_rut=true;save();render()}
+function addToRut(i,phase){var e=exFor(cur(),phase)[i],R=R_(cur()),it={n:e.n,e:'',sr:'',v:''};rutFill(it);R.items.push(it);S.o_rut=true;save();render()}
 function rutAddLib(){var v=$("#rlib").value.trim();if(!v)return;var R=R_(cur()),it={n:v,e:'',sr:'',v:''};rutFill(it);R.items.push(it);S.o_rut=true;save();render()}
 function showRut(){S.rut=true;render();window.scrollTo(0,0)}
 function hideRut(){S.rut=false;render()}
@@ -1699,8 +1750,9 @@ function rutCard(a){
   var rows=R.items.map(function(x,i){
     var f=x.n?libFind(x.n):null,rws=Math.max(4,Math.ceil((x.e||'').length/50));
     return '<div class="rcard"><div class="rhead"><span class="rnum">'+(i+1)+'</span><input class="rname" value="'+esc(x.n)+'" list="libdl2" placeholder="Nombre del ejercicio" aria-label="Ejercicio" onchange="rutSet('+i+',\'n\',this.value)"><span class="rbtn"><button class="x" aria-label="Subir" title="Subir" onclick="rutMove('+i+',-1)">↑</button><button class="x" aria-label="Bajar" title="Bajar" onclick="rutMove('+i+',1)">↓</button><button class="x" aria-label="Guardar en mi biblioteca" title="Guardar en mi biblioteca" onclick="rutLib('+i+')">☆</button><button class="x" aria-label="Quitar" title="Quitar" onclick="rutDel('+i+')">×</button></span></div>'+(f&&f.en?'<p class="hint" style="margin:2px 0 0 36px">'+esc(f.en)+'</p>':'')+'<label class="l">Explicación</label><textarea rows="'+rws+'" placeholder="Cómo se hace el ejercicio" aria-label="Explicación" onchange="rutSet('+i+',\'e\',this.value)">'+esc(x.e)+'</textarea><div class="rgrid"><div><label class="l">Series y repeticiones</label><input value="'+esc(x.sr)+'" placeholder="Por ejemplo, 3 x 10" aria-label="Series y repeticiones" onchange="rutSet('+i+',\'sr\',this.value)"></div><div><label class="l">Enlace al vídeo</label><div class="row" style="flex-wrap:nowrap"><input value="'+esc(x.v)+'" placeholder="Pega aquí el enlace" aria-label="Enlace al vídeo" onchange="rutSet('+i+',\'v\',this.value)" style="flex:1;min-width:0"><a class="btn ghost sm" href="'+esc(ytUrl(x.n||'ejercicio'))+'" target="_blank" rel="noopener" style="white-space:nowrap;text-decoration:none">Buscar vídeo</a></div></div></div></div>'}).join('');
-  var sg=exFor(a);
-  var chips=sg.length?'<p class="hint" style="margin-top:10px">Sugeridos para esta ficha: pulsa para añadir</p><div class="chips">'+sg.map(function(e,i){return '<button class="chipb" onclick="addToRut('+i+')">+ '+esc(e.n)+'</button>'}).join('')+'</div>':'';
+  var suggestionPhase=Math.max(1,Math.min(5,Number(a.view||a.phase)||1));
+  var sg=exFor(a,suggestionPhase);
+  var chips=sg.length?'<p class="hint" style="margin-top:10px">Sugeridos para esta ficha: pulsa para añadir</p><div class="chips">'+sg.map(function(e,i){return '<button class="chipb" onclick="addToRut('+i+','+suggestionPhase+')">+ '+esc(e.n)+'</button>'}).join('')+'</div>':'';
   return '<div class="card"><h3>Rutina para enviar</h3><div class="row"><input value="'+esc(R.t)+'" placeholder="Título de la rutina (opcional)" aria-label="Título de la rutina" onchange="rutHead(\'t\',this.value)" style="flex:1;min-width:200px"><button class="btn ghost sm" onclick="routineSave()">Guardar en mi biblioteca</button><button class="btn sm" onclick="startSessionFromRoutine()">Crear sesión desde rutina</button></div><details class="dcard" style="margin-top:12px"><summary><b>Mi biblioteca de rutinas</b> · '+(S.routines||[]).length+' guardadas</summary><div style="margin-top:8px">'+routineLibraryHtml()+'</div></details>'+chips+'<div class="row" style="margin-top:10px"><input id="rlib" list="libdl2" placeholder="Añadir de la biblioteca: escribe el nombre" aria-label="Añadir de la biblioteca" onkeydown="if(event.key===\'Enter\')rutAddLib()" style="flex:1;min-width:200px"><button class="btn ghost sm" onclick="rutAddLib()">Añadir</button></div><div style="margin-top:10px">'+rows+'</div><div class="row" style="margin-top:6px"><button class="btn ghost sm" onclick="rutAdd()">+ Fila vacía</button><button class="btn sm" onclick="showRut()">Ver para el PDF</button></div><label class="l" for="rnote">Nota para la persona (opcional)</label><textarea id="rnote" onchange="rutHead(\'note\',this.value)">'+esc(R.note)+'</textarea><datalist id="libdl2">'+libOpts()+'</datalist></div>';
 }
 function rutView(a){
@@ -1737,12 +1789,13 @@ function calcQuestionnaire(){var box=$('#qscore');if(!box)return;var key=box.dat
 }
 function fillT(i){
   var a=cur(),t=testsFor(a)[i],m=measureFor(t[0]);
+  openTestForm();
   $("#tn").value=t[0];$("#tm").value=m.m;$("#tu").value=m.u;modeUI();var qh=questionnaireFieldsHtml(t[0]);if($('#t-extra'))$('#t-extra').innerHTML=qh;
   var f=m.m==='pair'?$("#th"):m.m==='single'?$("#tv"):$("#tr");f.focus();
 }
 var S={list:[],sel:null,home:true,lib:[],tpl:{},routines:[],warn:false,del:false,prevent:false,prevType:'sport',prevSport:'Fútbol',testLibView:false,testLib:[],testLibQ:'',testLibCat:'Todas',testLibCats:[],testLibAreas:[],testLibMuscles:[],testLibAny:false,testLibFilter:'',calendar:false,calMonth:''};
 try{var d=localStorage.getItem("readapt-v1");if(d){var p=JSON.parse(d);S.list=p.list||[];S.sel=p.sel||null;S.lib=p.lib||[];S.testLib=p.testLib||[];S.tpl=p.tpl||{};S.routines=Array.isArray(p.routines)?p.routines:[];S.mu=p.mu||0}}catch(e){}
-function saveLocal(){try{localStorage.setItem(AUTH&&AUTH.demo?"readapt-v1-demo":"readapt-v1",JSON.stringify({list:S.list,sel:S.sel,lib:S.lib,testLib:S.testLib||[],tpl:S.tpl,routines:S.routines||[],mu:S.mu||0}))}catch(e){}}
+function saveLocal(){try{var key=AUTH&&AUTH.demo?"readapt-v1-demo":"readapt-v1";localStorage.setItem(key,JSON.stringify({list:S.list,sel:S.sel,lib:S.lib,testLib:S.testLib||[],tpl:S.tpl,routines:S.routines||[],mu:S.mu||0}));if(S.sel)localStorage.setItem(key+"-selected",String(S.sel));}catch(e){}}
 function save(){saveLocal();cloudPush()}
 function cur(){return S.list.find(function(a){return a.id===S.sel})}
 function toggleProfileKind(){
@@ -1767,8 +1820,19 @@ function addAth(){
   S.list.push(a);S.sel=a.id;S.team=false;S.libv=false;S.tab="res";S.warn=false;S.del=false;$("#nm").value="";$("#dj").value="";save();render();$("#add").hidden=true;$("#add").style.removeProperty("display");
 }
 function showHome(){S.calendar=false;S.home=true;S.team=false;S.libv=false;S.testLibView=false;S.prevent=false;S.rep=false;S.rut=false;render()}
-function sel(id){S.calendar=false;S.home=false;S.sel=id;S.testLibView=false;S.team=false;S.libv=false;S.prevent=false;S.rep=false;S.rut=false;S.elog=-1;S.warn=false;S.del=false;S.sum=false;if(cur()&&cur().kind==='prevention')saveLocal();else save();render()}
+function sel(id){S.sel=id;try{localStorage.setItem((AUTH&&AUTH.demo?"readapt-v1-demo":"readapt-v1")+"-selected",String(id))}catch(e){}S.calendar=false;S.home=false;S.sel=id;S.testLibView=false;S.team=false;S.libv=false;S.prevent=false;S.rep=false;S.rut=false;S.elog=-1;S.warn=false;S.del=false;S.sum=false;if(cur()&&cur().kind==='prevention')saveLocal();else save();render()}
 function setView(i){var a=cur();a.view=i;save();render()}
+// Conserva el deportista activo cuando el navegador móvil suspende y reanuda la aplicación.
+(function(){
+  function restoreSelectedProfile(){
+    try{var key=AUTH&&AUTH.demo?"readapt-v1-demo":"readapt-v1",saved=localStorage.getItem(key+"-selected");
+      if(saved&&S.list&&S.list.some(function(a){return String(a.id)===String(saved)})){S.sel=saved;}
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){restoreSelectedProfile();if(!S.home&&cur())render();}});
+  window.addEventListener('pageshow',function(){restoreSelectedProfile();if(!S.home&&cur())render();});
+})();
+
 function tog(i){var a=cur();var c=a.ph[a.view].c[i];c.ok=!c.ok;S.warn=false;save();render()}
 function addC(){var a=cur(),v=$("#nc").value.trim();if(!v)return;a.ph[a.view].c.push({t:v,ok:false});save();render()}
 function delC(i){var a=cur();a.ph[a.view].c.splice(i,1);save();render()}
@@ -1786,6 +1850,23 @@ function decide(k){
 function delAth(){
   if(!S.del){S.del=true;render();return}
   cloudDel(S.sel);S.list=S.list.filter(function(a){return a.id!==S.sel});S.sel=S.list.length?S.list[0].id:null;S.del=false;save();render();
+}
+function openTestForm(){var f=document.getElementById('test-entry-form');if(f){f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'center'});var n=document.getElementById('tn');if(n)n.focus({preventScroll:true});}}
+function repeatTest(i){
+  var a=cur(),t=a&&a.tests&&a.tests[i];if(!t)return;
+  var parts=t.n.split(' · '),dir=parts.length>1&&DIRS.indexOf(parts[parts.length-1])>=0?parts.pop():'',name=parts.join(' · '),m=t.m||measureFor(name).m;
+  openTestForm();
+  $('#tn').value=name;$('#td').value=iso();
+  $('#t-extra').innerHTML=questionnaireFieldsHtml(name);
+  $('#tm').value=m==='questionnaire'?'single':m;
+  $('#tu').value=t.u||measureFor(name).u||'';
+  $('#tdir').value=dir;
+  $('#th').value=$('#ti').value=$('#tv').value='';
+  $('#tmore').innerHTML='';
+  modeUI();
+  var f=$('#t-extra [data-qitem]')||(m==='pair'?$('#th'):m==='yn'?$('#tr'):$('#tv'));
+  f.focus({preventScroll:true});
+  $('#test-entry-form').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function addT(){
   var a=cur(),n=$("#tn").value.trim(),m=$("#tm").value,u=$("#tu").value.trim();
@@ -1816,7 +1897,7 @@ function addT(){
 var bkOk=false;
 function iso(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function fd(d){if(!d)return 'sin fecha';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
-function evoHtml(T){
+function evoHtml(T,a){
   var g={};T.forEach(function(t){if(t.m==='pair'||t.m==='single')(g[t.n]=g[t.n]||[]).push(t)});
   var out=Object.keys(g).filter(function(k){return g[k].length>1}).map(function(k,n){
     var d=g[k].slice().sort(function(a,b){return String(a.d||'').localeCompare(String(b.d||''))}),pair=d[0].m==='pair',u=d[0].u?' '+d[0].u:'';
@@ -1834,9 +1915,11 @@ function evoHtml(T){
     var df=pair?d.map(tdef).filter(function(x){return x!=null}):[];
     var lab=pair?(df.length?'Déficit '+df[0].toFixed(1)+' % → '+df[df.length-1].toFixed(1)+' %':''):d[0].v+u+' → '+d[d.length-1].v+u;
     var leg=ser.map(function(q){return '<span class="hint" style="margin-right:10px"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+q[2]+';margin-right:4px"></i>'+q[0]+'</span>'}).join('');
-    return '<div class="evo evo-large"><div><b>'+esc(k)+'</b><div class="hint">'+esc(lab)+'</div><div>'+leg+'</div></div><div class="trend-chart" style="background:var(--card)"><svg viewBox="0 0 360 160" role="img" aria-label="Evolución de '+esc(k)+'">'+o+'</svg><div class="trend-values">'+d.map(function(t){return '<span>'+fd(t.d)+'</span>'}).join('')+'</div></div></div>'}).join('');
-  return out?'<p class="hint" style="margin-top:10px"><b>Evolución</b></p>'+out:'';
+    return '<div class="evo-drop"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>'+esc(k)+'</b><span class="hint">'+esc(lab)+'</span></div><div class="evo evo-large"><div><div>'+leg+'</div></div><div class="trend-chart" style="background:var(--card)"><svg viewBox="0 0 360 160" role="img" aria-label="Evolución de '+esc(k)+'">'+o+'</svg><div class="trend-values">'+d.map(function(t){return '<span>'+fd(t.d)+'</span>'}).join('')+'</div></div></div></div>'}).join('');
+  return '<details class="evo-master"'+(a&&a.evoAllOpen?' open':'')+' ontoggle="setEvoAllOpen(this.open)"><summary><b>Gráficas</b></summary><div style="padding-top:10px">'+(out||'<p class="hint">Aún no hay datos suficientes. Registra al menos dos mediciones de una misma prueba para generar su gráfica.</p>')+'</div></details>';
 }
+function setEvoAllOpen(isOpen){var a=cur();if(!a)return;a.evoAllOpen=!!isOpen;save();}
+
 function bkGen(){
   var t=$("#bk"),m=$("#bkm");t.value=JSON.stringify({v:1,list:S.list,lib:S.lib,tpl:S.tpl,routines:S.routines||[]});t.select();
   try{navigator.clipboard.writeText(t.value).then(function(){m.textContent='Copiado al portapapeles.'},function(){m.textContent='Selecciona y copia el texto.'})}catch(e){m.textContent='Selecciona y copia el texto.'}
@@ -1931,6 +2014,7 @@ function bioTxt(k,o){return Object.keys(o).map(function(s){var v=o[s],n={der:'De
 function bioShow(){var ex=[];bioFound().forEach(function(f){(BS[f]||[]).forEach(function(n){if(ex.indexOf(n)<0)ex.push(n)})});
  $('#br').innerHTML=Object.keys(BIO.got).map(function(k){return '<p><b>'+BM[k][0]+':</b> '+bioTxt(k,BIO.got[k])+'</p>'}).join('')+(ex.length?'<p><b>Ejercicios que puedes valorar</b></p><div class="chips">'+ex.map(function(n){return '<button class="chipb" onclick="bioRut(this)">'+n+'</button>'}).join('')+'</div><p class="hint">Toca uno para añadirlo a la rutina.</p>':'')}
 function bioRut(el){var f=libFind(el.textContent);R_(cur()).items.push({n:el.textContent,e:f?f.e:'',sr:'',v:''});saveLocal();el.disabled=true;el.textContent+=' ✓'}
+function recordsLabel(n){return n===1?'1 registro':n+' registros'}
 function preventionProfileHome(a){
   var senior=a.profileType==='senior',tab=S.prevTab||'res';
   var assessments=Array.isArray(a.prevAssessments)?a.prevAssessments:[],sessions=Array.isArray(a.prevSessions)?a.prevSessions:[];
@@ -1939,7 +2023,9 @@ function preventionProfileHome(a){
   var tb='<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" class="tab'+(tab===t[0]?' on':'')+'" aria-selected="'+(tab===t[0])+'" onclick="setPrevTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
   var profile='<div class="card hero sp-'+sk(a.sport)+'"><div class="row" style="justify-content:space-between;align-items:center"><div><h2>'+esc(a.name)+'</h2><span class="hint">'+(senior?'Persona mayor · prevención de caídas':'Prevención deportiva · '+esc(a.sport))+' · Alta: '+esc(a.created||'—')+'</span></div><div class="row"><button class="btn danger ghost sm" onclick="delAth()">'+(S.del?'Confirmar borrado':'Borrar ficha')+'</button></div></div><div class="pfields"><label class="l" style="flex:1;min-width:180px">'+(senior?'Edad':'Deporte')+(senior?'<input type="number" min="1" max="120" value="'+esc(a.age||'')+'" onchange="updatePreventionProfile(\'age\',this.value)">':'<select onchange="updatePreventionProfile(\'sport\',this.value)">'+SPORTS.filter(function(x){return x!=='Sin deporte'}).map(function(x){return '<option'+(x===a.sport?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>')+'</label>'+(senior?'':'<label class="l" style="flex:1;min-width:150px">Nivel<input value="'+esc(a.level||'')+'" placeholder="Recreativo, amateur, élite…" onchange="updatePreventionProfile(\'level\',this.value)"></label><label class="l" style="flex:1;min-width:150px">Posición / especialidad<input value="'+esc(a.position||'')+'" onchange="updatePreventionProfile(\'position\',this.value)"></label>')+'<label class="l" style="flex:1;min-width:180px">Objetivo principal<input value="'+esc(a.goal||defaultPreventionGoal(a))+'" placeholder="Objetivo de trabajo" onchange="updatePreventionProfile(\'goal\',this.value)"></label><label class="l" style="flex:1;min-width:160px">Frecuencia<input value="'+esc(a.frequency||'')+'" placeholder="Sesiones por semana" onchange="updatePreventionProfile(\'frequency\',this.value)"></label></div></div>';
   var summary='<div class="grid2"><div class="card"><h3>Seguimiento</h3><div class="row"><div class="stat"><b>'+assessments.length+'</b><span>Valoraciones</span></div><div class="stat"><b>'+sessions.length+'</b><span>Sesiones</span></div><div class="stat"><b>'+R_(a).items.length+'</b><span>Ejercicios en rutina</span></div></div><p class="hint" style="margin-top:10px">'+(latest?'Última valoración: '+esc(latest.date)+' · '+esc(latest.test)+' · '+esc(latest.result)+(latest.unit?' '+esc(latest.unit):''):'Todavía no hay valoraciones registradas.')+'</p>'+preventionAssessmentEvolution(a)+'</div><div class="card"><h3>Objetivo de trabajo</h3><textarea aria-label="Objetivo de trabajo" onchange="updatePreventionProfile(\'goal\',this.value)">'+esc(a.goal||defaultPreventionGoal(a))+'</textarea><button class="btn ghost sm" onclick="setPrevTab(\'eva\')">Ir a evaluación</button></div></div><div class="card"><h3>Antecedentes y observaciones</h3><textarea onchange="updatePreventionProfile(\'prevnotes\',this.value)" placeholder="Antecedentes relevantes, lesiones previas, caídas, actividad habitual…">'+esc(a.prevnotes||'')+'</textarea><p class="row" style="margin-top:8px"><button class="btn sm" onclick="pdfPrevInforme()">Descargar resumen de ficha (PDF)</button></p></div>';
-  var tests=preventionTestsFor(a),testRows=assessments.slice().sort(function(x,y){return (y.date||'').localeCompare(x.date||'')}).map(function(x){return '<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.test)+'</td><td>'+esc(x.result)+(x.unit?' '+esc(x.unit):'')+'</td><td>'+(asim(x.measurements,x.unit)==null?'—':'<b>'+asim(x.measurements,x.unit).toFixed(1)+' %</b>')+'</td><td>'+esc(x.protocol||'')+'</td><td>'+esc(x.notes||'')+'</td><td><button class="x" onclick="deletePreventionRecord(\'assessment\',\''+x.id+'\')">×</button></td></tr>'}).join('');
+  var tests=preventionTestsFor(a),assessmentGroups={};
+  assessments.forEach(function(x){var key=String(x.test||'').trim().toLocaleLowerCase();if(!assessmentGroups[key])assessmentGroups[key]=[];assessmentGroups[key].push(x)});
+  var testRows=Object.keys(assessmentGroups).map(function(key){var records=assessmentGroups[key].slice().sort(function(x,y){return String(y.date||'').localeCompare(String(x.date||''))||String(y.id||'').localeCompare(String(x.id||''))}),latestRecord=records[0],historyRows=records.map(function(x){var asym=asim(x.measurements,x.unit);return '<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.result)+(x.unit?' '+esc(x.unit):'')+'</td><td>'+(asym==null?'—':'<b>'+asym.toFixed(1)+' %</b>')+'</td><td>'+esc(x.protocol||'')+'</td><td>'+esc(x.notes||'')+'</td><td><button class=\"x\" onclick=\"deletePreventionRecord(\'assessment\',\''+x.id+'\')\">×</button></td></tr>'}).join('');return {name:latestRecord.test||'Prueba sin nombre',latest:latestRecord,history:historyRows,date:String(latestRecord.date||'')}}).sort(function(x,y){return y.date.localeCompare(x.date)}).map(function(g){var x=g.latest,asym=asim(x.measurements,x.unit);return '<tr><td>'+esc(x.date||'')+'</td><td><details class=\"assessment-history\"><summary>'+esc(g.name)+'</summary><div class=\"assessment-history-inner\"><div class=\"hint\" style=\"margin:6px 0 8px\">Historial completo · '+recordsLabel(assessmentGroups[String(g.name||'').trim().toLocaleLowerCase()].length)+' registros</div><div style=\"overflow-x:auto\"><table class=\"tb\"><tr><th>Fecha</th><th>Resultado</th><th>Asimetría</th><th>Protocolo</th><th>Observaciones</th><th></th></tr>'+g.history+'</table></div></div></details></td><td>'+esc(x.result)+(x.unit?' '+esc(x.unit):'')+'</td><td>'+(asym==null?'—':'<b>'+asym.toFixed(1)+' %</b>')+'</td><td>'+esc(x.protocol||'')+'</td><td>'+esc(x.notes||'')+'</td><td><button class=\"x\" onclick=\"deletePreventionRecord(\'assessment\',\''+x.id+'\')\">×</button></td></tr>'}).join('');
   var evaluation='<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn ghost sm" onclick="showTestLib()">Abrir biblioteca de pruebas</button></div><div class="card"><details class="sugd"><summary><h3>Pruebas sugeridas para '+(senior?'prevención de caídas':esc(a.sport))+'</h3></summary>'+tests.map(function(t,i){return '<div class="crit"><span><b>'+esc(t[0])+'</b><br><span class="hint">'+esc(t[1])+'</span></span><span class="row"><button class="btn ghost sm" onclick="addPrevTest('+i+')">Añadir prueba</button><button class="btn ghost sm" onclick="usePrevTest('+i+')">Ver prueba</button></span></div>'}).join('')+'</details><div id="prev-test-detail" class="hint"></div></div><div class="card"><h3>Registrar resultado de valoración</h3><div class="row"><label class="l" style="flex:1">Fecha<input id="pa-date" type="date" value="'+iso()+'"></label><label class="l" style="flex:2">Prueba<input id="pa-test" placeholder="Selecciona una prueba sugerida o escribe otra" oninput="renderPrevMeasureFields()"></label></div><div id="pa-measure-fields" class="grid2" style="margin-top:10px"><label class="l">Resultado<input id="pa-result" placeholder="Valor obtenido"></label><label class="l">Unidad<input id="pa-unit" placeholder="Unidad"></label></div><label class="l">Protocolo / condiciones<input id="pa-protocol" placeholder="Lado, dispositivo, intentos, condiciones…"></label><label class="l">Observaciones<textarea id="pa-notes" placeholder="Síntomas, calidad de ejecución, comparación con mediciones previas…"></textarea></label><p class="row"><button class="btn" onclick="savePreventionAssessment()">Guardar valoración</button></p></div><div class="card"><h3>Historial de valoraciones</h3>'+(testRows?'<div style="overflow-x:auto"><table class="tb"><tr><th>Fecha</th><th>Prueba</th><th>Resultado</th><th>Asimetría</th><th>Protocolo</th><th>Observaciones</th><th></th></tr>'+testRows+'</table></div>':'<p class="hint">Las valoraciones que registres aparecerán aquí para comparar la evolución.</p>')+'</div>'+preventionReferencesHtml();
   var session=preventionSessionBody(a);
 
@@ -2146,12 +2232,22 @@ function addS(){
 function delS(i){cur().sess.splice(i,1);save();render()}
 function delPrevS(i){var a=cur();if(!a||a.kind!=='prevention')return;a.prevSessions.splice(i,1);save();render()}
 function startSessionFromRoutine(){var a=cur();if(!a)return;var items=R_(a).items.filter(function(x){return x.n});if(!items.length){alert('Añade ejercicios a la rutina antes de crear una sesión.');return}a.sessionDraft={x:items.map(function(x){return x.n}).join(' · '),l:items.map(function(x){return x.n+(x.sr?' ('+x.sr+')':'')}).join(' | ')};if(a.kind==='prevention')S.prevTab='ses';else S.tab='ses';save();render();window.scrollTo(0,0)}
+function setSessionsOpen(open){var a=cur();if(!a)return;a.sesOpen=!!open;save();}
+function setSessionSort(value){var a=cur();if(!a)return;a.sesSort=value==='old'?'old':'new';save();render();}
+function filterSessions(value){var q=norm(value||'');document.querySelectorAll('#session-records .session-record').forEach(function(row){row.hidden=!!q&&!norm(row.getAttribute('data-session-search')||'').includes(q);});}
 function sesHtml(a){
   var s=a.kind==='prevention'?(a.prevSessions||[]).map(function(x,i){return {d:x.date,x:x.activity,l:x.load||'',r:x.rpe===''||x.rpe==null?null:Number(x.rpe),p:x.pain===''||x.pain==null?null:Number(x.pain),n:x.notes||'',objective:x.objective||'',warmup:x.warmup||'',exercises:x.exercises||[],_i:i}}):(a.sess||[]);
   var pv=s.slice().reverse().filter(function(x){return x.p!=null}).slice(-12).map(function(x){return x.p});
   var tr=pv.length>1?'<div class="evo"><span><b>Dolor durante la sesión</b><br><span class="hint">'+pv[0]+' → '+pv[pv.length-1]+' (escala 0-10, últimas '+pv.length+' sesiones)</span></span>'+spk(pv)+'</div>':'';var rv=s.slice().reverse().filter(function(x){return x.r!=null}).slice(-12).map(function(x){return x.r});if(rv.length>1)tr+='<div class="evo"><span><b>RPE de la sesión</b><br><span class="hint">'+rv[0]+' → '+rv[rv.length-1]+' (escala 0-10, últimas '+rv.length+' sesiones)</span></span>'+spk(rv)+'</div>';
-  var rows=s.map(function(x,i){return '<div class="ses"><div class="row" style="justify-content:space-between;align-items:flex-start"><span><b>'+fd(x.d)+'</b> · Sesión '+(x.sessionNo||(s.length-i))+' · '+esc(x.x)+(x.l?'<br><span class="hint">'+esc(x.l)+'</span>':'')+(x.objective?'<br><span class="hint">Objetivo: '+esc(x.objective)+'</span>':'')+(x.warmup?'<br><span class="hint">Calentamiento: '+esc(x.warmup)+'</span>':'')+(x.exercises&&x.exercises.length?'<div class="session-exercises">'+x.exercises.map(function(ex){var dose=[ex.sets?ex.sets+' series':'',ex.reps?ex.reps+' reps':'',ex.load?'carga '+ex.load:'',ex.rest?'descanso '+ex.rest:'',ex.sr&&!ex.sets?ex.sr:''].filter(Boolean).join(' · ');return '<div><b>'+esc(ex.n)+'</b>'+(ex.done===false?' · No realizado':'')+(dose?' · '+esc(dose):'')+(ex.e?'<small>'+esc(ex.e)+'</small>':'')+'</div>'}).join('')+'</div>':'')+'</span><button class="x" aria-label="Quitar sesión" onclick="'+(a.kind==='prevention'?'delPrevS('+i+')':'delS('+i+')')+'">×</button></div><div class="meta">'+(x.r!=null?'<span class="chip">RPE '+x.r+'</span>':'')+(x.p!=null?'<span class="chip">Dolor '+x.p+'</span>':'')+'</div>'+(x.n?'<div class="hint">'+esc(x.n)+'</div>':'')+'</div>'}).join('');
-  return '<div class="card"><h3>Registro de sesiones</h3><p class="hint">RPE y dolor de 0 a 10, opcionales.</p>'+tr+weekHtml(s)+rows+exHtml(a)+'<div class="sesform" style="margin-top:10px"><div class="session-form-head"><b>Nueva sesión</b><span class="hint">Los campos adicionales son opcionales</span></div><label class="l" for="ssobj">Objetivo de la sesión</label><input id="ssobj" placeholder="Ej. fuerza, tolerancia a carrera, control…" value="'+esc(a.sessionDraft&&a.sessionDraft.objective||'')+'"><label class="l" for="sswarm">Calentamiento / preparación</label><input id="sswarm" placeholder="Contenido breve del calentamiento"><div class="session-prescription"><b>Ejercicios de la rutina</b><span class="hint">Ajusta la dosis realizada en esta sesión.</span>'+(R_(a).items||[]).filter(function(z){return z.n}).map(function(ex){return '<div class="session-prescription-row" data-session-exercise="'+esc(ex.n)+'"><div class="session-prescription-name"><b>'+esc(ex.n)+'</b><label><input type="checkbox" data-sx-done checked> Realizado</label></div><input data-sx-sets aria-label="Series" placeholder="Series"><input data-sx-reps aria-label="Repeticiones" placeholder="Reps / tiempo"><input data-sx-load aria-label="Carga" placeholder="Carga"><input data-sx-rest aria-label="Descanso" placeholder="Descanso"></div>'}).join('')+'</div><div class="row"><input id="ssd" type="date" aria-label="Fecha" value="'+esc(a.sessionDraft&&a.sessionDraft.date||iso())+'" style="flex:1;min-width:130px"><input id="ssr" type="number" min="0" max="10" step="0.5" aria-label="RPE" placeholder="RPE" style="flex:1;min-width:70px"><input id="ssp" type="number" min="0" max="10" step="0.5" aria-label="Dolor" placeholder="Dolor" style="flex:1;min-width:70px"></div><div class="row" style="margin-top:8px"><input id="ssx" list="libdl" oninput="libFill(this.value)" aria-label="Ejercicios y tareas" placeholder="Ejercicios o tareas" value="'+esc(a.sessionDraft&&a.sessionDraft.x||'')+'" style="flex:2;min-width:180px"><input id="ssl" aria-label="Carga" placeholder="Carga (series, kg, m...)" value="'+esc(a.sessionDraft&&a.sessionDraft.l||'')+'" style="flex:1;min-width:130px"></div><div class="row" style="margin-top:8px"><input id="ssn" aria-label="Notas" placeholder="Notas" style="flex:1;min-width:180px"><button class="btn sm" onclick="addS()">Añadir sesión</button><button class="btn ghost sm" onclick="saveLib()">+ Biblioteca</button></div></div><datalist id="libdl">'+libOpts()+'</datalist></div>';
+  var sorted=s.slice().sort(function(x,y){var cmp=String(x.d||'').localeCompare(String(y.d||''));return a.sesSort==='old'?cmp:-cmp;});
+  var rows=sorted.map(function(x,i){
+    var originalIndex=x._i!=null?x._i:(a.sess||[]).indexOf(x);
+    var search=norm([x.d,x.x,x.l,x.objective,x.warmup,x.n,(x.exercises||[]).map(function(ex){return ex.n}).join(' ')].join(' '));
+    return '<div class="ses session-record" data-session-search="'+esc(search)+'"><div class="row" style="justify-content:space-between;align-items:flex-start"><span><b>'+fd(x.d)+'</b> · Sesión '+(x.sessionNo||(sorted.length-i))+' · '+esc(x.x)+(x.l?'<br><span class="hint">'+esc(x.l)+'</span>':'')+(x.objective?'<br><span class="hint">Objetivo: '+esc(x.objective)+'</span>':'')+(x.warmup?'<br><span class="hint">Calentamiento: '+esc(x.warmup)+'</span>':'')+(x.exercises&&x.exercises.length?'<div class="session-exercises">'+x.exercises.map(function(ex){var dose=[ex.sets?ex.sets+' series':'',ex.reps?ex.reps+' reps':'',ex.load?'carga '+ex.load:'',ex.rest?'descanso '+ex.rest:'',ex.sr&&!ex.sets?ex.sr:''].filter(Boolean).join(' · ');return '<div><b>'+esc(ex.n)+'</b>'+(ex.done===false?' · No realizado':'')+(dose?' · '+esc(dose):'')+(ex.e?'<small>'+esc(ex.e)+'</small>':'')+'</div>'}).join('')+'</div>':'')+'</span><button class="x" aria-label="Quitar sesión" onclick="'+(a.kind==='prevention'?'delPrevS('+originalIndex+')':'delS('+originalIndex+')')+'">×</button></div><div class="meta">'+(x.r!=null?'<span class="chip">RPE '+x.r+'</span>':'')+(x.p!=null?'<span class="chip">Dolor '+x.p+'</span>':'')+'</div>'+(x.n?'<div class="hint">'+esc(x.n)+'</div>':'')+'</div>';
+  }).join('');
+  var history=sorted.length?'<details class="session-history"'+(a.sesOpen?' open':'')+' ontoggle="setSessionsOpen(this.open)"><summary><b>Registro de entrenamiento</b> <span class="hint">· '+sorted.length+' sesiones</span></summary><div class="row" style="margin:10px 0"><input type="search" placeholder="Buscar en el registro…" aria-label="Buscar sesiones" oninput="filterSessions(this.value)" style="flex:2;min-width:170px"><select aria-label="Ordenar por fecha" onchange="setSessionSort(this.value)" style="flex:1;min-width:150px"><option value="new"'+(a.sesSort!=='old'?' selected':'')+'>Más recientes primero</option><option value="old"'+(a.sesSort==='old'?' selected':'')+'>Más antiguas primero</option></select></div><div id="session-records">'+rows+'</div></details>':'<p class="hint">Todavía no hay entrenamientos registrados.</p>';
+  return '<div class="card"><h3>Registro de sesiones</h3><p class="hint">RPE y dolor de 0 a 10, opcionales.</p>'+tr+weekHtml(s)+history+
+  '<div class="sesform" style="margin-top:10px"><div class="session-form-head"><b>Nueva sesión</b><span class="hint">Los campos adicionales son opcionales</span></div><label class="l" for="ssobj">Objetivo de la sesión</label><input id="ssobj" placeholder="Ej. fuerza, tolerancia a carrera, control…" value="'+esc(a.sessionDraft&&a.sessionDraft.objective||'')+'"><label class="l" for="sswarm">Calentamiento / preparación</label><input id="sswarm" placeholder="Contenido breve del calentamiento"><div class="session-prescription"><b>Ejercicios de la rutina</b><span class="hint">Ajusta la dosis realizada en esta sesión.</span>'+(R_(a).items||[]).filter(function(z){return z.n}).map(function(ex){return '<div class="session-prescription-row" data-session-exercise="'+esc(ex.n)+'"><div class="session-prescription-name"><b>'+esc(ex.n)+'</b><label><input type="checkbox" data-sx-done checked> Realizado</label></div><input data-sx-sets aria-label="Series" placeholder="Series"><input data-sx-reps aria-label="Repeticiones" placeholder="Reps / tiempo"><input data-sx-load aria-label="Carga" placeholder="Carga"><input data-sx-rest aria-label="Descanso" placeholder="Descanso"></div>'}).join('')+'</div><div class="row"><input id="ssd" type="date" aria-label="Fecha" value="'+esc(a.sessionDraft&&a.sessionDraft.date||iso())+'" style="flex:1;min-width:130px"><input id="ssr" type="number" min="0" max="10" step="0.5" aria-label="RPE" placeholder="RPE" style="flex:1;min-width:70px"><input id="ssp" type="number" min="0" max="10" step="0.5" aria-label="Dolor" placeholder="Dolor" style="flex:1;min-width:70px"></div><div class="row" style="margin-top:8px"><input id="ssx" list="libdl" oninput="libFill(this.value)" aria-label="Ejercicios y tareas" placeholder="Ejercicios o tareas" value="'+esc(a.sessionDraft&&a.sessionDraft.x||'')+'" style="flex:2;min-width:180px"><input id="ssl" aria-label="Carga" placeholder="Carga (series, kg, m...)" value="'+esc(a.sessionDraft&&a.sessionDraft.l||'')+'" style="flex:1;min-width:130px"></div><div class="row" style="margin-top:8px"><input id="ssn" aria-label="Notas" placeholder="Notas" style="flex:1;min-width:180px"><button class="btn sm" onclick="addS()">Añadir sesión</button><button class="btn ghost sm" onclick="saveLib()">+ Biblioteca</button></div></div><datalist id="libdl">'+libOpts()+'</datalist></div>';
 }
 function lastT(a){var m='';(a.tests||[]).forEach(function(t){if(t.d&&t.d>m)m=t.d});return m||null}
 function revInfo(a){
@@ -2399,11 +2495,12 @@ async function authLoad(session){
     var c=authClient();if(!c)return;
     var r=await c.from('deportistas').select('id,nombre,lesion,gravedad,fecha_lesion,deporte,notas,datos').order('created_at',{ascending:true});
     if(r.error)throw r.error;
-    var local=S.list.slice();
+    var local=S.list.slice(),preferredSel=S.sel;
     if((r.data||[]).length){
       authSaveLocalBackup();
       S.list=r.data.map(function(row){var a=row.datos||{};a.id=String(a.id||row.id);a.db_id=row.id;a.name=a.name||row.nombre;a.grade=a.grade||row.gravedad||'';a.dj=a.dj||row.fecha_lesion||'';a.sport=a.sport||row.deporte||'';a.def=a.def||row.notas||'';return a});
-      S.sel=S.list.length?S.list[0].id:null;AUTH.allowSync=true;
+      var selected=S.list.find(function(a){return a.id===preferredSel||String(a.db_id)===String(preferredSel)});
+      S.sel=selected?selected.id:(S.list.length?S.list[0].id:null);AUTH.allowSync=true;
     }else if(local.length){
       // Mantener las fichas que ya existen en este navegador sin mostrar
       // una pregunta en cada inicio de sesión ni subirlas sin permiso.
@@ -2539,7 +2636,7 @@ function render(){
   var TS=testsFor(a),ks=[];
   TS.forEach(function(t){t[2].forEach(function(k){if(ks.indexOf(k)<0)ks.push(k)})});
   var sug=TS.length?'<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn ghost sm" onclick="showTestLib()">Biblioteca de pruebas</button></div><div class="card"><h3>Pruebas sugeridas</h3><p class="hint">Basadas en la bibliografía de abajo. Son orientativas: ajusta con tu criterio y el del equipo médico. Pulsa Usar para pasar la prueba a tus pruebas con valores.</p>'+TS.map(function(t,i){return '<div class="crit"><span><b>'+esc(t[0])+'</b>'+t[2].map(function(k){return ' <sup>'+(ks.indexOf(k)+1)+'</sup>'}).join('')+'<br><span class="hint">'+esc(t[1])+'</span></span><button class="btn ghost sm" onclick="fillT('+i+')">Usar</button></div>'}).join('')+(ks.length?'<p class="hint" style="margin-top:10px"><b>Referencias</b></p><ol class="hint">'+ks.map(function(k){return '<li>'+esc(REF[k])+'</li>'}).join('')+'</ol>':'')+'</div>':'';
-  var ses=sesHtml(a);var evo=evoHtml(T);sug=sugHtml(a,TS,ks);
+  var ses=sesHtml(a);var evo=evoHtml(T,a);sug=sugHtml(a,TS,ks);
   var tests=testsCard(a,T,evo,sug);
   var sumCard='<div class="card"><h3><label for="profile-review">Próxima revisión</label></h3><input id="profile-review" type="date" style="max-width:240px" value="'+esc(a.nextReview||'')+'" onchange="saveProfileMeta(\'nextReview\',this.value)"><p class="row"><button class="btn sm" onclick="showSum()">Generar resumen</button><button class="btn sm" onclick="showRep()">Informe para imprimir</button></p>'+(S.sum?'<textarea id="sm" readonly style="min-height:240px">'+esc(summary())+'</textarea><p class="row"><button class="btn sm" onclick="copySum()">Copiar</button></p>':'')+'</div>';
   var log=logHtml(a);
@@ -2552,7 +2649,7 @@ var tb='<div class="tabs" role="tablist">'+tabDefs.map(function(t){return '<butt
 var ri=revInfo(a);
 var alertHtml=(ri.due&&tab!=='eva')?'<div class="warn" style="margin:0"><b>Toca reevaluar.</b> '+esc(ri.txt)+' <button class="btn sm" onclick="setTab(\'eva\')">Ir a las pruebas</button></div>':'';
 var body=tab==='eva'?critCard+dec+tests:tab==='ses'?ses:tab==='rut'?rutCard(a):tab==='his'?'<div class="card"><h3>Historial de decisiones</h3>'+log+'</div>':defCard+faseCard+sumCard;
-m.innerHTML='<div class="card hero sp-'+sk(a.sport)+'"><div class="row" style="justify-content:space-between"><div><h2>'+esc(a.name)+'</h2><span class="hint">'+esc(inj(a))+(dd(a.dj)!=null?' · '+dd(a.dj)+' días de baja':'')+'</span></div><div class="row"><select class="spsel" aria-label="Deporte" onchange="setSport(this.value)">'+SPORTS.map(function(s){return '<option'+(s===a.sport?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'+(GR[INJ[a.inj].g]?'<select class="spsel" aria-label="Gravedad" onchange="setGrade(this.value)"><option value="">Gravedad sin especificar</option>'+GR[INJ[a.inj].g].map(function(g){return '<option'+(g===a.grade?' selected':'')+'>'+g+'</option>'}).join('')+'</select>':'')+'<span class="hint">Lesión</span><input type="date" aria-label="Fecha de lesión" value="'+esc(a.dj||'')+'" onchange="setDj(this.value)"><button class="btn danger ghost sm" onclick="delAth()">'+(S.del?'Confirmar borrado':'Borrar ficha')+'</button></div></div><div class="steps" style="margin-top:12px">'+steps+'</div></div>'
+m.innerHTML='<div class="card hero sp-'+sk(a.sport)+'"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0;flex:1"><h2>'+esc(a.name)+'</h2><span class="hint">'+esc(inj(a))+(dd(a.dj)!=null?' · '+dd(a.dj)+' días de baja':'')+'</span><label class="profile-side-field"><span class="hint">Miembro lesionado</span><select aria-label="Miembro lesionado" onchange="setSide(this.value)">'+['','Izquierdo','Derecho','Bilateral'].map(function(x){return '<option value="'+x+'"'+(x===(a.side||'')?' selected':'')+'>'+(x||'Sin indicar')+'</option>'}).join('')+'</select></label></div><div class="row"><select class="spsel" aria-label="Deporte" onchange="setSport(this.value)">'+SPORTS.map(function(s){return '<option'+(s===a.sport?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'+(GR[INJ[a.inj].g]?'<select class="spsel" aria-label="Gravedad" onchange="setGrade(this.value)"><option value="">Gravedad sin especificar</option>'+GR[INJ[a.inj].g].map(function(g){return '<option'+(g===a.grade?' selected':'')+'>'+g+'</option>'}).join('')+'</select>':'')+'<span class="hint">Lesión</span><input type="date" aria-label="Fecha de lesión" value="'+esc(a.dj||'')+'" onchange="setDj(this.value)"><button class="btn danger ghost sm" onclick="delAth()">'+(S.del?'Confirmar borrado':'Borrar ficha')+'</button></div></div><div class="steps" style="margin-top:12px">'+steps+'</div></div>'
   +alertHtml+tb+'<div id="tabpanel" role="tabpanel" aria-labelledby="tab-'+tab+'">'+body+'</div>';
 }
 $("#inj-q").value=$("#inj").value&&INJ[$("#inj").value]?INJ[$("#inj").value].n:"";$("#inj-q").addEventListener('focus',function(){this.select();cbOpen()});$("#inj-q").addEventListener('input',function(){CB.i=-1;cbOpen()});$("#inj-q").addEventListener('keydown',cbKey);$("#inj-q").addEventListener('blur',function(){setTimeout(cbClose,120)});gradeOpts();toggleProfileKind();
@@ -3110,7 +3207,7 @@ function previewPdf(d,name){
     if(after&&!document.getElementById('nav-file')){var b=after.cloneNode(false);b.id='nav-file';b.textContent='Fichero';b.setAttribute('onclick','showFile()');b.classList.remove('on','active');after.after(b)}
     if(S.fich){main.innerHTML=page();return r}
     var a=cur(),tabs=main.querySelector('.tabs');
-    if(a&&tabs){tabs.insertAdjacentHTML('beforebegin','<div class="fbarcard">'+(a.kind==='prevention'?'':'<label>Lado lesionado <select onchange="setSide(this.value)">'+side(a.side)+'</select></label>')+(a.discharged?'<span>Alta el '+fd(a.discharged)+'</span><button class="btn sm" onclick="reopen()">Reabrir ficha</button>':'<button class="btn sm" onclick="discharge()">Dar el alta</button>')+'<button class="btn ghost sm" data-key="'+esc(pid(a))+'" onclick="showFile(this.dataset.key)">Ver en el fichero</button></div>')}
+    if(a&&tabs){tabs.insertAdjacentHTML('beforebegin','<div class="fbarcard">'+(a.discharged?'<span>Alta el '+fd(a.discharged)+'</span><button class="btn sm" onclick="reopen()">Reabrir ficha</button>':'<button class="btn sm" onclick="discharge()">Dar el alta</button>')+'<button class="btn ghost sm" data-key="'+esc(pid(a))+'" onclick="showFile(this.dataset.key)">Ver en el fichero</button></div>')}
     return r;
   };
 })();
@@ -3135,9 +3232,7 @@ function previewPdf(d,name){
     var result=q.score?'<b>Resultado guardado:</b> '+esc(q.score):'<b>'+(complete?'Sin puntuación calculada':'Cuestionario incompleto')+'</b>';
     return '<details class="qhistory"><summary>Ver respuestas · '+(complete?'Completo':'Incompleto')+' ('+answered+'/'+q.answers.length+')</summary><p class="qhistory-result">'+result+'<br><span class="hint">Comprueba la versión del cuestionario y su manual antes de interpretar la puntuación.</span></p><ol>'+rows+'</ol></details>';
   }
-  var oldTres=window.tres;
-  if(oldTres)window.tres=function(t){var out=oldTres.apply(this,arguments);return t&&t.questionnaire?out+detail(t.questionnaire.responses?{answers:t.questionnaire.responses}:null):out};
-  if(oldTres)window.trRows=function(T){return T.map(function(t,i){var df=tdef(t),summary=oldTres(t),q=t.questionnaire&&t.questionnaire.responses?{answers:t.questionnaire.responses,score:t.questionnaire.score}:null;return '<tr><td>'+esc(t.n)+'<br><span class="hint">'+fd(t.d)+'</span></td><td>'+esc(summary)+(q?detail(q):'')+'</td><td>'+(df==null?'—':'<b>'+df.toFixed(1)+' %</b>')+'</td><td><button class="x" aria-label="Quitar prueba" onclick="delT('+i+')">×</button></td></tr>'}).join('')};
+  window.qHistoryHtml=function(t){var q=t.questionnaire;return q&&q.responses?detail({answers:q.responses,score:q.score}):''};
   var oldAdd=window.addT;
   if(oldAdd)window.addT=function(){
     var a=cur(),answers=capture(document.getElementById('t-extra')),before=a&&a.tests?a.tests.length:0;
@@ -3319,6 +3414,76 @@ body:not(.authenticated) aside.side,body:not(.authenticated) #navbtn,body:not(.a
   };
   document.addEventListener('click',function(e){if(e.target!==b&&!p.contains(e.target))show(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')show(false)});
+})();
+</script>
+<!-- ===== sincronizacion-de-ajustes ===== -->
+<script id="sincronizacion-de-ajustes">
+(function(){
+  var TABLE='ajustes_usuario',QKEY='egoki-cuestionarios',OWNER='readapt-v1-owner',BACKUP='readapt-v1-settings-backup';
+  var ready=null,sent='',error='',pulling=null;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function uid(){return AUTH&&!AUTH.demo&&AUTH.user?AUTH.user.id:null}
+  function snapshot(){var q={};try{q=JSON.parse(get(QKEY))||{}}catch(e){}return {lib:S.lib||[],testLib:S.testLib||[],tpl:S.tpl||{},routines:S.routines||[],mu:S.mu||0,cuestionarios:q}}
+  function union(remote,local){
+    function key(x){return norm(String((x&&(x.x||x.n||x.name))||JSON.stringify(x)))}
+    var seen={};(remote||[]).forEach(function(x){seen[key(x)]=1});
+    return (remote||[]).concat((local||[]).filter(function(x){return !seen[key(x)]}));
+  }
+  function apply(d){S.lib=d.lib||[];S.testLib=d.testLib||[];S.tpl=d.tpl||{};S.routines=d.routines||[];S.mu=d.mu||0;put(QKEY,JSON.stringify(d.cuestionarios||{}))}
+  async function doPull(id){
+    var r=await authClient().from(TABLE).select('datos').eq('propietario_id',id).maybeSingle();
+    if(r.error){error='Las bibliotecas no se han sincronizado: '+r.error.message;return}
+    if(uid()!==id)return;
+    var local=snapshot(),owner=get(OWNER),d=r.data&&r.data.datos;
+    put(BACKUP,JSON.stringify(local));
+    if(d){
+      sent=JSON.stringify(d);
+      if(!owner){/* primera vez en este navegador: se juntan las dos copias */
+        d={lib:union(d.lib,local.lib),testLib:union(d.testLib,local.testLib),routines:union(d.routines,local.routines),tpl:Object.assign({},local.tpl,d.tpl),mu:d.mu||local.mu,cuestionarios:Object.assign({},local.cuestionarios,d.cuestionarios)};
+      }
+      apply(d);
+    }else{
+      sent='';
+      if(owner&&owner!==id)apply({});/* eran de otra cuenta: no se suben a esta */
+    }
+    put(OWNER,id);ready=id;error='';
+  }
+  function pull(){
+    var id=uid();if(!id||ready===id)return Promise.resolve();
+    if(!pulling)pulling=doPull(id).catch(function(e){error='Las bibliotecas no se han sincronizado: '+e.message}).then(function(){pulling=null});
+    return pulling;
+  }
+  async function push(){
+    var id=uid();if(!id||!AUTH.allowSync)return;
+    await pull();if(ready!==id)return;
+    var now=JSON.stringify(snapshot());if(now===sent)return;
+    var r=await authClient().from(TABLE).upsert({propietario_id:id,datos:JSON.parse(now)});
+    if(r.error)error='Las bibliotecas no se han sincronizado: '+r.error.message;else{sent=now;error=''}
+  }
+  function report(){if(error){AUTH.msg=error;cloudUI()}}
+  var oldLoad=window.authLoad;
+  window.authLoad=async function(session){
+    await oldLoad.apply(this,arguments);
+    if(!uid())return;
+    await pull();saveLocal();render();cloudUI();report();
+  };
+  var oldSync=window.cloudSync;
+  window.cloudSync=async function(force){
+    if(force&&AUTH.user)AUTH.allowSync=true;
+    try{await push()}catch(e){error='Las bibliotecas no se han sincronizado: '+e.message}
+    await oldSync.apply(this,arguments);
+    report();
+  };
+  var oldSave=window.saveLocal;
+  window.saveLocal=function(){
+    oldSave.apply(this,arguments);
+    if(ready&&ready===uid()&&JSON.stringify(snapshot())!==sent)cloudPush();
+  };
+  var oldQ=window.saveQText;
+  if(oldQ)window.saveQText=function(){oldQ.apply(this,arguments);cloudPush()};
+  var oldOut=window.authSignOut;
+  window.authSignOut=async function(){ready=null;sent='';error='';return oldOut.apply(this,arguments)};
 })();
 </script>
 </body>
