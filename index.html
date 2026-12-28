@@ -1867,11 +1867,67 @@ function preventionAssessmentEvolution(a){
   return '<div class="evo"><span><b>Evolución · '+esc(name)+'</b><br><span class="hint">'+esc(series[0].date)+' → '+esc(series[series.length-1].date)+' · '+vals[0]+' → '+vals[vals.length-1]+(series[series.length-1].unit?' '+esc(series[series.length-1].unit):'')+'</span></span>'+spk(vals)+'</div>';
 }
 
+EXLIB.push('Sentadilla con goma tirando hacia dentro|fue,pro|Goma por encima de las rodillas o desde un lado, tirando hacia dentro. Haz la sentadilla empujando contra ella para mantener la rodilla alineada con el pie.|gme3,gma2,vm2,vl2');
+/* puntos, tipo: dev = desviación de rodilla, flex = 180 - ángulo, vert / hor = línea contra vertical u horizontal */
+var BM={dev:['Rodilla hacia dentro',['cadera (espina ilíaca)','rótula','tobillo'],'dev',1],
+ pel:['Caída de pelvis',['espina ilíaca de un lado','espina ilíaca del otro'],'hor'],
+ tro:['Inclinación del tronco',['cadera','hombro'],'vert'],
+ rod:['Flexión de rodilla',['cadera','rodilla','tobillo'],'flex',1],
+ cad:['Flexión de cadera',['hombro','cadera','rodilla'],'flex',1],
+ tib:['Inclinación de la tibia',['tobillo','rodilla'],'vert',1],
+ pie:['Ángulo del pie al apoyar',['talón','punta del pie'],'hor',1]};
+var BT={'Sentadilla de frente':[['dev','pel','tro'],['Carga más en un lado','El pie se hunde hacia dentro']],
+ 'Sentadilla de lado':[['rod','cad','tro','tib'],['Levanta los talones','Redondea la zona lumbar','Poca profundidad']],
+ 'Sentadilla a una pierna':[['dev','pel','tro'],['Pierde el equilibrio','El pie se hunde hacia dentro']],
+ 'Aterrizaje de frente':[['dev','pel'],['Cae más sobre un lado','Recepción inestable']],
+ 'Aterrizaje de lado':[['rod','cad','tro'],['Aterriza rígido','Aterriza ruidoso']],
+ 'Marcha de frente':[['dev','pel','tro'],['El pie se hunde hacia dentro','Pasos asimétricos']],
+ 'Marcha de lado':[['rod','cad','tro','pie'],['Zancada muy larga','Poca extensión de cadera']],
+ 'Carrera de frente':[['dev','pel','tro'],['Los pies se cruzan','El pie se hunde hacia dentro']],
+ 'Carrera de lado':[['rod','tro','tib','pie'],['Apoya muy por delante del cuerpo','Cadencia baja']]};
+var BS={'Rodilla hacia dentro':['Sentadilla con goma tirando hacia dentro','Abducción de cadera con banda','Monster walk con banda'],
+ 'Caída de pelvis':['Plancha lateral con abducción de cadera','Puente de glúteo a una pierna'],
+ 'El pie se hunde hacia dentro':['Short foot','Inversión y eversión con banda'],
+ 'Levanta los talones':['Movilidad de tobillo en dorsiflexión'],'Poca profundidad':['Movilidad de tobillo en dorsiflexión','Sentadilla goblet'],
+ 'Pierde el equilibrio':['Equilibrio a una pierna','Sentadilla a una pierna hasta cajón'],
+ 'Aterriza rígido':['Técnica de aterrizaje a dos piernas'],'Recepción inestable':['Salto a una pierna con parada (hop and stick)']};
+var BIO={pts:[],m:null,got:{},img:null};
+function bioView(){
+ return '<div class="card"><h3>Análisis biomecánico</h3><p class="hint">Cámara fija, a la altura de la cadera y perpendicular. Sin modo espejo. El vídeo no se sube ni se guarda.</p><div class="row"><label class="l" style="flex:2">Prueba<select id="bt" onchange="bioReset()">'+Object.keys(BT).map(function(k){return '<option>'+k+'</option>'}).join('')+'</select></label><label class="l" style="flex:1">Lado que mides<select id="bs" onchange="bioPick(null)"><option value="der">Derecha</option><option value="izq">Izquierda</option></select></label><label class="l" style="flex:1">Fecha<input id="bd" type="date" value="'+iso()+'"></label></div><label class="l">Vídeo o foto<input type="file" accept="video/*,image/*" onchange="bioFile(this)"></label><video id="bv" controls playsinline muted hidden style="width:100%;max-height:420px"></video><div class="row" id="bvc" hidden><button class="btn ghost sm" onclick="bioStep(-.033)">◀ Fotograma</button><button class="btn ghost sm" onclick="bioStep(.033)">Fotograma ▶</button><button class="btn sm" onclick="bioGrab($(\'#bv\'))">Capturar para medir</button></div><canvas id="bc" hidden onclick="bioClick(event)" style="width:100%;cursor:crosshair;touch-action:manipulation;border-radius:12px;margin-top:8px"></canvas><div id="bm" class="row" style="margin-top:8px"></div><p class="hint" id="bh" role="status"></p><div id="br"></div><div id="bo"></div><label class="l">Observaciones<textarea id="bn"></textarea></label><p class="row"><button class="btn" onclick="bioSave()">Guardar análisis</button></p></div>';
+}
+function bioReset(){BIO.got={};BIO.m=null;BIO.pts=[];var t=BT[$('#bt').value];
+ $('#bm').innerHTML=t[0].map(function(k){return '<button class="btn ghost sm" onclick="bioPick(\''+k+'\')">'+BM[k][0]+'</button>'}).join('');
+ $('#bo').innerHTML=t[1].map(function(o){return '<label class="chk"><input type="checkbox" class="bchk" value="'+o+'" onchange="bioShow()">'+o+'</label>'}).join('');bioDraw();bioShow()}
+function bioFile(i){var f=i.files[0];if(!f)return;var u=URL.createObjectURL(f),v=$('#bv');if(!$('#bm').children.length)bioReset();
+ if(/^image/.test(f.type)){v.hidden=$('#bvc').hidden=true;var im=new Image();im.onload=function(){bioGrab(im)};im.src=u}else{v.src=u;v.hidden=$('#bvc').hidden=false}}
+function bioStep(d){var v=$('#bv');v.pause();v.currentTime=Math.max(0,v.currentTime+d)}
+function bioGrab(src){var w=src.videoWidth||src.width,h=src.videoHeight||src.height;if(!w)return;var c=document.createElement('canvas');c.width=Math.min(w,1280);c.height=h*c.width/w;c.getContext('2d').drawImage(src,0,0,c.width,c.height);BIO.img=c;var b=$('#bc');b.width=c.width;b.height=c.height;b.hidden=false;BIO.pts=[];bioDraw();$('#bh').textContent='Elige qué quieres medir.'}
+function bioPick(k){BIO.m=k;BIO.pts=[];bioDraw();$('#bh').textContent=k?'Toca: '+BM[k][1][0]:''}
+function bioDraw(){var b=$('#bc');if(!b||!BIO.img)return;var x=b.getContext('2d'),r=b.width/160;x.drawImage(BIO.img,0,0);x.strokeStyle=x.fillStyle='#ffd43b';x.lineWidth=r*.7;x.beginPath();BIO.pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke();BIO.pts.forEach(function(p){x.beginPath();x.arc(p[0],p[1],r,0,7);x.fill()})}
+function bioCalc(type,p,side){var D=180/Math.PI;
+ if(type==='vert'||type==='hor'){var dx=Math.abs(p[1][0]-p[0][0]),dy=Math.abs(p[1][1]-p[0][1]);return Math.atan2(type==='vert'?dx:dy,type==='vert'?dy:dx)*D}
+ var a=p[0],b=p[1],c=p[2],g=Math.abs(Math.atan2(a[1]-b[1],a[0]-b[0])-Math.atan2(c[1]-b[1],c[0]-b[0]))*D;if(g>180)g=360-g;var f=180-g;
+ if(type==='dev'){var lx=a[0]+(c[0]-a[0])*(b[1]-a[1])/((c[1]-a[1])||1),d=b[0]-lx;if(side==='izq')d=-d;return d<0?-f:f}return f}
+function bioClick(e){if(!BIO.m){$('#bh').textContent='Elige primero qué quieres medir.';return}var b=$('#bc'),r=b.getBoundingClientRect(),d=BM[BIO.m];
+ if(BIO.pts.length>=d[1].length)BIO.pts=[];BIO.pts.push([(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]);bioDraw();
+ if(BIO.pts.length<d[1].length){$('#bh').textContent='Toca: '+d[1][BIO.pts.length];return}
+ var side=d[3]?$('#bs').value:'value',v=Math.round(bioCalc(d[2],BIO.pts,side)*10)/10;(BIO.got[BIO.m]=BIO.got[BIO.m]||{})[side]=v;$('#bh').textContent=d[0]+': '+v+'°';bioShow()}
+function bioTxt(k,o){return Object.keys(o).map(function(s){var v=o[s],n={der:'Derecha ',izq:'Izquierda ',value:''}[s];return n+(k==='dev'?Math.abs(v)+'° hacia '+(v<0?'fuera':'dentro'):v+'°')}).join(' · ')}
+function bioFound(){var f=[].map.call(document.querySelectorAll('.bchk:checked'),function(x){return x.value}),d=BIO.got.dev;if(d&&Object.keys(d).some(function(s){return d[s]>0}))f.push('Rodilla hacia dentro');return f}
+function bioShow(){var ex=[];bioFound().forEach(function(f){(BS[f]||[]).forEach(function(n){if(ex.indexOf(n)<0)ex.push(n)})});
+ $('#br').innerHTML=Object.keys(BIO.got).map(function(k){return '<p><b>'+BM[k][0]+':</b> '+bioTxt(k,BIO.got[k])+'</p>'}).join('')+(ex.length?'<p><b>Ejercicios que puedes valorar</b></p><div class="chips">'+ex.map(function(n){return '<button class="chipb" onclick="bioRut(this)">'+n+'</button>'}).join('')+'</div><p class="hint">Toca uno para añadirlo a la rutina.</p>':'')}
+function bioRut(el){var f=libFind(el.textContent);R_(cur()).items.push({n:el.textContent,e:f?f.e:'',sr:'',v:''});saveLocal();el.disabled=true;el.textContent+=' ✓'}
+function bioSave(){var a=cur(),t=$('#bt')&&$('#bt').value,obs=[].map.call(document.querySelectorAll('.bchk:checked'),function(x){return x.value}),notes=$('#bn').value.trim(),keys=Object.keys(BIO.got);
+ if(!keys.length&&!obs.length){$('#bh').textContent='Mide algo o marca una observación antes de guardar.';return}
+ a.prevAssessments=a.prevAssessments||[];var base={date:$('#bd').value||iso(),area:'Biomecánica',protocol:'Vídeo 2D',notes:notes,measurementType:'bio'};
+ keys.forEach(function(k,i){a.prevAssessments.push(Object.assign({id:Date.now()+'b'+i,test:t+' · '+BM[k][0],result:bioTxt(k,BIO.got[k]),unit:'°',measurements:BIO.got[k]},base))});
+ if(obs.length)a.prevAssessments.push(Object.assign({id:Date.now()+'o',test:t+' · Observaciones',result:obs.join(', '),unit:'',measurements:{}},base));
+ BIO.got={};BIO.img=null;saveLocal();render()}
 function preventionProfileHome(a){
   var senior=a.profileType==='senior',tab=S.prevTab||'res';
   var assessments=Array.isArray(a.prevAssessments)?a.prevAssessments:[],sessions=Array.isArray(a.prevSessions)?a.prevSessions:[];
   var latest=assessments.slice().sort(function(x,y){return (y.date||'').localeCompare(x.date||'')})[0];
-  var tabs=[['res','Resumen'],['eva','Evaluación'],['ses','Sesiones'],['rut','Rutina'],['his','Historial']];
+  var tabs=[['res','Resumen'],['eva','Evaluación'],['ses','Sesiones'],['rut','Rutina'],['his','Historial']];if(!senior)tabs.splice(2,0,['bio','Biomecánica']);
   var tb='<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" class="tab'+(tab===t[0]?' on':'')+'" aria-selected="'+(tab===t[0])+'" onclick="setPrevTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
   var profile='<div class="card hero sp-'+sk(a.sport)+'"><div class="row" style="justify-content:space-between;align-items:center"><div><h2>'+esc(a.name)+'</h2><span class="hint">'+(senior?'Persona mayor · prevención de caídas':'Prevención deportiva · '+esc(a.sport))+' · Alta: '+esc(a.created||'—')+'</span></div><div class="row"><button class="btn danger ghost sm" onclick="delAth()">'+(S.del?'Confirmar borrado':'Borrar ficha')+'</button></div></div><div class="pfields"><label class="l" style="flex:1;min-width:180px">'+(senior?'Edad':'Deporte')+(senior?'<input type="number" min="1" max="120" value="'+esc(a.age||'')+'" onchange="updatePreventionProfile(\'age\',this.value)">':'<select onchange="updatePreventionProfile(\'sport\',this.value)">'+SPORTS.filter(function(x){return x!=='Sin deporte'}).map(function(x){return '<option'+(x===a.sport?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>')+'</label>'+(senior?'':'<label class="l" style="flex:1;min-width:150px">Nivel<input value="'+esc(a.level||'')+'" placeholder="Recreativo, amateur, élite…" onchange="updatePreventionProfile(\'level\',this.value)"></label><label class="l" style="flex:1;min-width:150px">Posición / especialidad<input value="'+esc(a.position||'')+'" onchange="updatePreventionProfile(\'position\',this.value)"></label>')+'<label class="l" style="flex:1;min-width:180px">Objetivo principal<input value="'+esc(a.goal||defaultPreventionGoal(a))+'" placeholder="Objetivo de trabajo" onchange="updatePreventionProfile(\'goal\',this.value)"></label><label class="l" style="flex:1;min-width:160px">Frecuencia<input value="'+esc(a.frequency||'')+'" placeholder="Sesiones por semana" onchange="updatePreventionProfile(\'frequency\',this.value)"></label></div></div>';
   var summary='<div class="grid2"><div class="card"><h3>Seguimiento</h3><div class="row"><div class="stat"><b>'+assessments.length+'</b><span>Valoraciones</span></div><div class="stat"><b>'+sessions.length+'</b><span>Sesiones</span></div><div class="stat"><b>'+R_(a).items.length+'</b><span>Ejercicios en rutina</span></div></div><p class="hint" style="margin-top:10px">'+(latest?'Última valoración: '+esc(latest.date)+' · '+esc(latest.test)+' · '+esc(latest.result)+(latest.unit?' '+esc(latest.unit):''):'Todavía no hay valoraciones registradas.')+'</p>'+preventionAssessmentEvolution(a)+'</div><div class="card"><h3>Objetivo de trabajo</h3><textarea aria-label="Objetivo de trabajo" onchange="updatePreventionProfile(\'goal\',this.value)">'+esc(a.goal||defaultPreventionGoal(a))+'</textarea><button class="btn ghost sm" onclick="setPrevTab(\'eva\')">Ir a evaluación</button></div></div><div class="card"><h3>Antecedentes y observaciones</h3><textarea onchange="updatePreventionProfile(\'prevnotes\',this.value)" placeholder="Antecedentes relevantes, lesiones previas, caídas, actividad habitual…">'+esc(a.prevnotes||'')+'</textarea><p class="row" style="margin-top:8px"><button class="btn sm" onclick="pdfPrevInforme()">Descargar resumen de ficha (PDF)</button></p></div>';
@@ -1880,7 +1936,7 @@ function preventionProfileHome(a){
   var session=preventionSessionBody(a);
 
   var history='<div class="card"><h3>Historial del perfil</h3><p>Valoraciones registradas: <b>'+assessments.length+'</b></p><p>Sesiones registradas: <b>'+sessions.length+'</b></p><p>Ejercicios actualmente en la rutina: <b>'+R_(a).items.length+'</b></p><p class="row"><button class="btn sm" onclick="pdfPrevInforme()">Descargar resumen de ficha (PDF)</button></p></div>';
-  var content=tab==='eva'?evaluation:tab==='ses'?session:tab==='rut'?rutCard(a):tab==='his'?history:summary;
+  var content=tab==='bio'&&!senior?bioView():tab==='eva'?evaluation:tab==='ses'?session:tab==='rut'?rutCard(a):tab==='his'?history:summary;
   return profile+tb+'<div id="tabpanel" role="tabpanel">'+content+'</div>';
 }
 function setPrevTab(t){S.prevTab=t;render()}
@@ -2159,7 +2215,30 @@ function seedDemoProfiles(){
  var senior={id:'demo-senior',kind:'prevention',profileType:'senior',name:'María Demo · Persona mayor',sport:'Persona mayor',goal:'Mantener fuerza, equilibrio y autonomía funcional',frequency:'2-3 sesiones/semana',created:today,prevnotes:'Perfil ficticio de demostración. No representa una valoración real.',prevAssessments:[{id:'dsa1',date:ago(14),test:'Timed Up and Go (TUG)',result:'Tiempo: 10.8 s',unit:'s',measurements:{value:10.8},protocol:'Protocolo simulado',notes:'Dato inventado.'},{id:'dsa2',date:ago(3),test:'30-Second Chair Stand',result:'Repeticiones completas: 11',unit:'repeticiones',measurements:{value:11},protocol:'Silla estándar; ejemplo simulado',notes:'Dato inventado.'}],prevSessions:[{id:'dss1',date:ago(6),activity:'Fuerza de piernas y equilibrio estático',duration:'40',rpe:'4',notes:'Ejemplo ficticio.'},{id:'dss2',date:ago(1),activity:'Marcha, equilibrio dinámico y levantarse de silla',duration:'35',rpe:'4',notes:'Ejemplo ficticio.'}],prevRoutines:[{id:'dsr1',date:ago(8),name:'Fuerza y equilibrio · ejemplo',text:'Sentarse y levantarse · 3×8; marcha en tándem asistida · 3×10 pasos; elevación de talones · 3×10'}],rut:{t:'Fuerza y equilibrio · ejemplo',items:[{n:'Sentadilla a silla',e:'Sentarse y levantarse de una silla estable.',sr:'3×8',v:''},{n:'Elevación de talones',e:'Elevar talones con apoyo estable.',sr:'3×10',v:''},{n:'Marcha en tándem asistida',e:'Caminar colocando un pie delante del otro junto a apoyo.',sr:'3×10 pasos',v:''}],note:'Rutina ficticia.'}};
  var injKey=INJ.lca?'lca':'isquios',tmp={inj:injKey,sport:'Fútbol'},ph={};for(var i=1;i<=5;i++){var d=newDef(tmp,i),base=d.g.concat((INJ[injKey].x[i]||[]));ph[i]={o:d.o,c:base.map(function(t){return {t:t,ok:true}}),t:'Trabajo de fuerza y control progresivo · datos de demostración'}}
  var rehab={id:'demo-rehab',name:'Iker Demo · Readaptación',inj:injKey,grade:'',sport:'Fútbol',dj:'',since:ago(35),phase:3,view:3,def:'Perfil ficticio para probar evaluaciones, sesiones y rutinas.',ph:ph,log:[{d:fd(ago(14)),p:2,k:'Progresa a la fase 3',n:'Registro de ejemplo.',m:'4/4'}],closed:false,tests:[{n:'Fuerza de cuádriceps (dinamometría)',m:'pair',u:'N',h:310,i:285,d:ago(14),dir:'up'},{n:'Fuerza de cuádriceps (dinamometría)',m:'pair',u:'N',h:320,i:302,d:ago(3),dir:'up'}],sess:[{d:ago(4),x:'Fuerza de tren inferior + control de aterrizaje',l:'3×8 · carga moderada',r:6,p:1,n:'Sesión simulada.'},{d:ago(1),x:'Carrera progresiva y fuerza',l:'45 min · progresión controlada',r:5,p:0,n:'Sesión simulada.'}],rut:{t:'Readaptación LCA · ejemplo',items:[{n:'Sentadilla goblet',e:'Fuerza de miembros inferiores.',sr:'3×8',v:''},{n:'Step-down controlado',e:'Control excéntrico y alineación.',sr:'3×8 por lado',v:''},{n:'Peso muerto a una pierna',e:'Fuerza y control unilateral.',sr:'3×8',v:''}],note:'Rutina ficticia de demostración.'}};
- [sport,rehab,senior].forEach(function(sample){if(!S.list.some(function(existing){return existing.id===sample.id}))S.list.push(sample)});if(!S.sel||!S.list.some(function(x){return x.id===S.sel}))S.sel=sport.id;saveLocal();
+  (function(){
+  var W=[70,56,42,28,14,3],n=0,N='Dato inventado.';
+  function ex(k){return [['Sentadilla trasera con barra',4,6,60+k*5],['Peso muerto rumano',3,8,50+k*5],['Hip thrust',3,10,70+k*7.5],['Press de banca',3,8,45+k*2.5]].map(function(e){return {n:e[0],sets:e[1],reps:e[2],load:e[3]}})}
+  function pa(a,k,test,unit,m,extra){a.prevAssessments.push(Object.assign({id:'dx'+(n++),date:ago(W[k]),test:test,unit:unit,measurements:m,result:Object.keys(m).map(function(q){return ({healthy:'Sano: ',injured:'Lesionado: ',r:'Derecha: ',l:'Izquierda: ',der:'Derecha: ',izq:'Izquierda: ',value:''}[q])+m[q]+' '+unit}).join(' · '),protocol:'Ejemplo simulado',notes:N},extra||{}))}
+  function prev(a){a.prevSessions=a.prevSessions||[];W.forEach(function(d,k){a.prevSessions.push({id:a.id+'s'+k,date:ago(d),activity:'Fuerza y control neuromuscular',duration:'60',rpe:String(5+k%3),pain:String(Math.max(0,3-k)),exercises:ex(k),notes:N})});a.body=W.map(function(d,k){return {d:ago(d),peso:72-k*.3,imc:22.8-k*.1,grasa:15-k*.4,fc:60-k}})}
+  W.forEach(function(d,k){
+   var j=[31.2,32.5,33.1,34.6,35.4,36.8][k];
+   pa(sport,k,'Countermovement Jump (CMJ)','cm',{value:j},{reps:[{value:j-1.4},{value:j},{value:j-.6}],result:'Máximo de 3: '+j+' cm'});
+   pa(sport,k,'Fuerza de cuádriceps (dinamometría)','N',{healthy:380+k*6,injured:322+k*14});
+   pa(sport,k,'Fuerza de glúteo medio (dinamometría)','N',{r:180+k*5,l:150+k*9});
+   pa(sport,k,'Dorsiflexión en carga (lunge)','cm',{healthy:11+k*.2,injured:8+k*.6});
+   pa(sport,k,'Sentadilla de frente · Rodilla hacia dentro','°',{der:14-k*2,izq:5-k*.5},{measurementType:'bio',area:'Biomecánica'});
+  });
+  prev(sport);
+  [0,1,2,3,4,5].forEach(function(k){pa(senior,k,'Timed Up and Go (TUG)','s',{value:[12.4,11.9,11.3,10.8,10.4,9.9][k]});pa(senior,k,'30-Second Chair Stand','repeticiones',{value:8+k})});
+  W.forEach(function(d,k){var t=ago(d);
+   rehab.tests.push({n:'Fuerza de isquios (dinamometría)',m:'pair',u:'N',h:300+k*3,i:222+k*14,d:t,dir:'up'},{n:'Countermovement Jump (CMJ)',m:'single',u:'cm',v:24+k*2,reps:[[23+k*2],[24+k*2],[22.5+k*2]],agg:'max',d:t},{n:'Rango de movilidad de rodilla · Flexión',m:'pair',u:'grados',h:140,i:105+k*7,d:t,dir:'up'},{n:'Rango de movilidad de cadera · Rotación interna',m:'pair',u:'grados',h:40,i:28+k*2,d:t,dir:'up'},{n:'Single-leg hop (salto a una pierna)',m:'pair',u:'cm',h:165+k*2,i:118+k*9,d:t,dir:'up'});
+   rehab.sess.push({d:t,x:'Fuerza y readaptación',l:'3 series',r:4+k%4,p:Math.max(0,4-k),exercises:ex(k),n:N})});
+  rehab.body=sport.body.slice();
+  var alta=JSON.parse(JSON.stringify(rehab));alta.id='demo-alta';alta.name='Nerea Demo · Alta';alta.sport='Baloncesto';alta.discharged=ago(2);alta.status='alta';
+  S.list=S.list.filter(function(x){return String(x.id).indexOf('demo-')!==0});
+  S.list.push(alta);
+ })();
+[sport,rehab,senior].forEach(function(sample){if(!S.list.some(function(existing){return existing.id===sample.id}))S.list.push(sample)});if(!S.sel||!S.list.some(function(x){return x.id===S.sel}))S.sel=sport.id;saveLocal();
 }
 function demoEnter(){
   try{DEMO_BACKUP=JSON.stringify({list:S.list,sel:S.sel,lib:S.lib,testLib:S.testLib||[],tpl:S.tpl,routines:S.routines||[],mu:S.mu||0});}catch(e){DEMO_BACKUP=null}
@@ -2750,7 +2829,7 @@ window.toggleBk = function(){
     });
     if(a.kind==='prevention')(a.prevAssessments||[]).forEach(function(t){
       if(t.questionnaire)return add('t:'+t.test,t.test,'puntos','Puntuación',t.date,scoreNum(t.questionnaire.score));
-      var names={healthy:'Sano',injured:'Lesionado',left:'Izquierda',right:'Derecha'};
+      var names={healthy:'Sano',injured:'Lesionado',left:'Izquierda',right:'Derecha',der:'Derecha',izq:'Izquierda'};
       Object.keys(t.measurements||{}).forEach(function(k){if(k==='attempts'||k==='max'||k==='leg')return;add('t:'+t.test,t.test,t.unit||'valor',names[k]||k,t.date,t.measurements[k])});
     });
     else (a.tests||[]).forEach(function(t){
@@ -3172,5 +3251,42 @@ function previewPdf(d,name){
 @media(prefers-reduced-motion:reduce){.gcard *{animation:none!important}}
 .gsvg{width:100%;height:auto;margin-top:6px}.gsvg text{font-weight:600}.gdraw{stroke-width:4;filter:drop-shadow(0 5px 5px rgba(20,40,60,.18))}.gbar>div{border-radius:99px;overflow:hidden}.gbar i{border-radius:99px;background:linear-gradient(90deg,#2a9d8f,#4c6ef5)!important}
 </style>
+<style>
+.fbarcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fbarcard label{display:flex;align-items:center;gap:8px;margin:0!important}
+.fbarcard select{width:auto;height:40px;margin:0!important}
+.fbarcard .btn{height:40px;margin:0!important;display:inline-flex;align-items:center;justify-content:center;line-height:1;box-sizing:border-box}
+#actbtn{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));left:10px;z-index:50;width:44px;height:44px;border:1px solid #cfdfe2;border-radius:11px;background:#fff;font-size:21px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#actpanel{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));left:62px;z-index:60;width:min(300px,calc(100vw - 76px));max-height:70vh;overflow:auto;padding:8px;background:#fff;color:#1d2b38;border:1px solid #cfdfe2;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+#actpanel[hidden]{display:none}
+#actpanel button{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;cursor:pointer}
+#actpanel button:hover,#actpanel button:focus-visible{background:#e1f1ef}
+#actpanel small{display:block;color:#667887}
+@media print{#actbtn,#actpanel{display:none!important}}
+body:not(.authenticated) aside.side,body:not(.authenticated) #navbtn,body:not(.authenticated) #actbtn,body:not(.authenticated) #actpanel{display:none!important}
+</style>
+<script id="activos">
+(function(){
+  var b=document.createElement('button'),p=document.createElement('div');
+  b.id='actbtn';b.type='button';b.textContent='👥';b.title='Perfiles activos';b.setAttribute('aria-label','Perfiles activos');b.setAttribute('aria-expanded','false');
+  p.id='actpanel';p.hidden=true;document.body.appendChild(b);document.body.appendChild(p);
+  function show(v){p.hidden=!v;b.setAttribute('aria-expanded',String(v))}
+  b.onclick=function(){
+    if(!p.hidden)return show(false);
+    var list=S.list.filter(function(a){return !a.discharged}).sort(function(x,y){return x.name.localeCompare(y.name,'es')});
+    p.innerHTML='<small style="padding:4px 10px">Perfiles activos: '+list.length+'</small>'+list.map(function(a){var what=a.kind==='prevention'?inj(a):(INJ[a.inj]?INJ[a.inj].n:'');return '<button type="button" data-id="'+esc(a.id)+'"><b>'+esc(a.name)+'</b><small>'+esc(what)+'</small></button>'}).join('');
+    show(true);
+  };
+  p.onclick=function(e){
+    var t=e.target.closest('button[data-id]');if(!t)return;
+    var a=S.list.filter(function(x){return String(x.id)===t.dataset.id})[0];if(!a)return;
+    show(false);S.fich=false;S.sel=a.id;
+    if(a.kind==='prevention')window.showPreventionForProfile(a.id);else window.sel(a.id);
+    window.scrollTo(0,0);
+  };
+  document.addEventListener('click',function(e){if(e.target!==b&&!p.contains(e.target))show(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')show(false)});
+})();
+</script>
 </body>
 </html>
