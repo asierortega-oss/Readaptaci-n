@@ -1610,7 +1610,7 @@ function testMuscles(n){var m=testMuscleMap(n),ids=Object.keys(m);if(!ids.length
 function testAreaGroups(n,custom){var m=testMuscleMap(n,custom),x=norm(n),out=GROUPS.filter(function(g){return g[2].some(function(id){return !!m[id]})}).map(function(g){return g[0]});function add(ids){ids.forEach(function(id){if(out.indexOf(id)<0)out.push(id)})}if(/cadera|ingle|hip|hagos|aductor|iliopsoas/.test(x))add(['g_cad','g_glu','g_isq']);if(/rodilla|knee|koos|visa-p|menisco|rotulian|lca|cuadriceps|isquio/.test(x))add(['g_cua','g_isq','g_glu']);if(/tobillo|aquiles|visa-a|gemelo|soleo|pie|plantar|sindesmosis/.test(x))add(['g_pie','g_isq']);if(/hombro|shoulder|spadi|quickdash|dash|prtee|codo|muñeca|muneca|mano|agarre/.test(x))add(['g_hom','g_esc','g_bra','g_ant']);if(/lumbar|espalda|tronco|oswestry|roland|core/.test(x))add(['g_cor']);return out}
 function allTestLibrary(){var out=[],seen={};function put(n,desc,origin){if(!n)return;var k=norm(n);if(seen[k])return;seen[k]=1;var ex=rehabTestExplanation(n,desc);out.push({n:n,desc:desc||ex.what,what:ex.what,how:ex.how,use:ex.use,muscles:testMuscles(n),muscleMap:testMuscleMap(n),cat:testCategory(n),origin:origin||'Biblioteca base'});}Object.keys(TESTS).forEach(function(k){(TESTS[k]||[]).forEach(function(t){put(t[0],t[1],'Readaptación')})});Object.keys(PREV_TESTS).forEach(function(k){(PREV_TESTS[k]||[]).forEach(function(t){put(t[0],t[1],'Prevención · '+k)})});[['Timed Up and Go (TUG)','Movilidad funcional y equilibrio dinámico.'],['30-Second Chair Stand','Fuerza-resistencia funcional de miembros inferiores.'],['4-Stage Balance Test','Equilibrio estático progresivo.'],['Velocidad de marcha de 4 metros','Velocidad de marcha habitual.'],['Short Physical Performance Battery (SPPB)','Batería de equilibrio, marcha y levantarse de silla.']].forEach(function(t){put(t[0],t[1],'Personas mayores')});(S.testLib||[]).forEach(function(t){put(t.n,t.desc,'Personalizada');var z=out.find(function(x){return norm(x.n)===norm(t.n)});if(z){if(t.what)z.what=t.what;if(t.how)z.how=t.how;if(t.muscles){z.muscles=t.muscles;z.muscleMap=testMuscleMap(t.n,t.muscles);}if(t.desc)z.desc=t.desc;z.origin='Personalizada'}});return out;}
 function showTestLib(){S.calendar=false;S.testLibView=true;S.libv=false;S.team=false;S.prevent=false;S.rep=false;S.rut=false;render();window.scrollTo(0,0)}
-function testLibUse(i){var t=allTestLibrary()[i],a=cur();if(!t)return;if(!a){alert('Selecciona primero un perfil para añadir una prueba.');return}S.testLibView=false;if(a.kind==='prevention')S.prevTab='eva';else S.tab='eva';render();setTimeout(function(){if(a.kind==='prevention'){var e=$('#pa-test');if(e){e.value=t.n;renderPrevMeasureFields();e.focus()}}else{var e=$('#tn');if(e){e.value=t.n;var m=measureFor(t.n);$('#tm').value=m.m;$('#tu').value=m.u;modeUI();if($('#t-extra'))$('#t-extra').innerHTML=questionnaireFieldsHtml(t.n);e.focus()}}},0)}
+function testLibUse(i){var t=allTestLibrary()[i],a=cur();if(!t)return;if(!a){alert('Selecciona primero un perfil para añadir una prueba.');return}S.testLibView=false;if(a.kind==='prevention')S.prevTab='eva';else S.tab='eva';render();setTimeout(function(){if(false){}else{var e=$('#tn');if(e){e.value=t.n;var m=measureFor(t.n);$('#tm').value=m.m;$('#tu').value=m.u;modeUI();if($('#t-extra'))$('#t-extra').innerHTML=questionnaireFieldsHtml(t.n);e.focus()}}},0)}
 function saveCustomTest(){var n=($('#tln')||{}).value||'',desc=($('#tldesc')||{}).value||'',what=($('#tlwhat')||{}).value||'',how=($('#tlhow')||{}).value||'',muscles=($('#tlmus')||{}).value||'';n=n.trim();if(!n){alert('Escribe el nombre de la prueba.');return}S.testLib=S.testLib||[];S.testLib=S.testLib.filter(function(x){return norm(x.n)!==norm(n)});S.testLib.push({n:n,desc:desc,what:what,how:how,muscles:muscles});saveLocal();render();}
 function testLibFilterState(){
  var all=allTestLibrary(),q=norm(S.testLibQ||'').split(/\s+/).filter(Boolean),cats=S.testLibCats||[],areas=S.testLibAreas||[],muscles=S.testLibMuscles||[],any=!!S.testLibAny;
@@ -2160,18 +2160,14 @@ function preventionProfileHome(a){
   var senior=a.profileType==='senior',tab=S.prevTab||'res';
   var assessments=Array.isArray(a.prevAssessments)?a.prevAssessments:[],sessions=Array.isArray(a.prevSessions)?a.prevSessions:[];
   var latest=assessments.slice().sort(function(x,y){return (y.date||'').localeCompare(x.date||'')})[0];
-  var tabs=[['res','Resumen'],['eva','Evaluación'],['ses','Sesiones'],['rut','Rutina'],['his','Historial']];if(!senior)tabs.splice(2,0,['bio','Biomecánica']);
+  var tabs=[['res','Resumen'],['eva','Evaluación'],['ses','Sesiones'],['rut','Rutina'],['his','Historial']];tabs.splice(2,0,['bio','Examen funcional']);
   var tb='<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" class="tab'+(tab===t[0]?' on':'')+'" aria-selected="'+(tab===t[0])+'" onclick="setPrevTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
   var profile='<div class="card hero sp-'+sk(a.sport)+'"><div class="row" style="justify-content:space-between;align-items:center"><div><h2>'+esc(a.name)+'</h2><span class="hint">'+(senior?'Persona mayor · prevención de caídas':'Prevención deportiva · '+esc(a.sport))+' · Alta: '+esc(a.created||'—')+'</span></div><div class="row"><button class="btn danger ghost sm" onclick="delAth()">'+(S.del?'Confirmar borrado':'Borrar ficha')+'</button></div></div><div class="pfields"><label class="l" style="flex:1;min-width:180px">'+(senior?'Edad':'Deporte')+(senior?'<input type="number" min="1" max="120" value="'+esc(a.age||'')+'" onchange="updatePreventionProfile(\'age\',this.value)">':'<select onchange="updatePreventionProfile(\'sport\',this.value)">'+SPORTS.filter(function(x){return x!=='Sin deporte'}).map(function(x){return '<option'+(x===a.sport?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>')+'</label>'+(senior?'':'<label class="l" style="flex:1;min-width:150px">Nivel<input value="'+esc(a.level||'')+'" placeholder="Recreativo, amateur, élite…" onchange="updatePreventionProfile(\'level\',this.value)"></label><label class="l" style="flex:1;min-width:150px">Posición / especialidad<input value="'+esc(a.position||'')+'" onchange="updatePreventionProfile(\'position\',this.value)"></label>')+'<label class="l" style="flex:1;min-width:180px">Objetivo principal<input value="'+esc(a.goal||defaultPreventionGoal(a))+'" placeholder="Objetivo de trabajo" onchange="updatePreventionProfile(\'goal\',this.value)"></label><label class="l" style="flex:1;min-width:160px">Frecuencia<input value="'+esc(a.frequency||'')+'" placeholder="Sesiones por semana" onchange="updatePreventionProfile(\'frequency\',this.value)"></label></div></div>';
-  var summary='<div class="grid2"><div class="card"><h3>Seguimiento</h3><div class="row"><div class="stat"><b>'+assessments.length+'</b><span>Valoraciones</span></div><div class="stat"><b>'+sessions.length+'</b><span>Sesiones</span></div><div class="stat"><b>'+R_(a).items.length+'</b><span>Ejercicios en rutina</span></div></div><p class="hint" style="margin-top:10px">'+(latest?'Última valoración: '+esc(latest.date)+' · '+esc(latest.test)+' · '+esc(latest.result)+(latest.unit?' '+esc(latest.unit):''):'Todavía no hay valoraciones registradas.')+'</p>'+preventionAssessmentEvolution(a)+'</div><div class="card"><h3>Objetivo de trabajo</h3><textarea aria-label="Objetivo de trabajo" onchange="updatePreventionProfile(\'goal\',this.value)">'+esc(a.goal||defaultPreventionGoal(a))+'</textarea><button class="btn ghost sm" onclick="setPrevTab(\'eva\')">Ir a evaluación</button></div></div><div class="card"><h3>Antecedentes y observaciones</h3><textarea onchange="updatePreventionProfile(\'prevnotes\',this.value)" placeholder="Antecedentes relevantes, lesiones previas, caídas, actividad habitual…">'+esc(a.prevnotes||'')+'</textarea><p class="row" style="margin-top:8px"><button class="btn sm" onclick="pdfPrevInforme()">Descargar resumen de ficha (PDF)</button></p></div>';
-  var tests=preventionTestsFor(a),assessmentGroups={};
-  assessments.forEach(function(x){var key=String(x.test||'').trim().toLocaleLowerCase();if(!assessmentGroups[key])assessmentGroups[key]=[];assessmentGroups[key].push(x)});
-  var testRows=Object.keys(assessmentGroups).map(function(key){var records=assessmentGroups[key].slice().sort(function(x,y){return String(y.date||'').localeCompare(String(x.date||''))||String(y.id||'').localeCompare(String(x.id||''))}),latestRecord=records[0],historyRows=records.map(function(x){var asym=asim(x.measurements,x.unit);return '<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.result)+(x.unit?' '+esc(x.unit):'')+'</td><td>'+(asym==null?'—':'<b>'+asym.toFixed(1)+' %</b>')+'</td><td>'+esc(x.protocol||'')+'</td><td>'+esc(x.notes||'')+'</td><td><button class=\"x\" onclick=\"deletePreventionRecord(\'assessment\',\''+x.id+'\')\">×</button></td></tr>'}).join('');return {name:latestRecord.test||'Prueba sin nombre',latest:latestRecord,history:historyRows,date:String(latestRecord.date||'')}}).sort(function(x,y){return y.date.localeCompare(x.date)}).map(function(g){var x=g.latest,asym=asim(x.measurements,x.unit);return '<tr><td>'+esc(x.date||'')+'</td><td><details class=\"assessment-history\"><summary>'+esc(g.name)+'</summary><div class=\"assessment-history-inner\"><div class=\"hint\" style=\"margin:6px 0 8px\">Historial completo · '+recordsLabel(assessmentGroups[String(g.name||'').trim().toLocaleLowerCase()].length)+' registros</div><div style=\"overflow-x:auto\"><table class=\"tb\"><tr><th>Fecha</th><th>Resultado</th><th>Asimetría</th><th>Protocolo</th><th>Observaciones</th><th></th></tr>'+g.history+'</table></div></div></details></td><td>'+esc(x.result)+(x.unit?' '+esc(x.unit):'')+'</td><td>'+(asym==null?'—':'<b>'+asym.toFixed(1)+' %</b>')+'</td><td>'+esc(x.protocol||'')+'</td><td>'+esc(x.notes||'')+'</td><td><button class=\"x\" onclick=\"deletePreventionRecord(\'assessment\',\''+x.id+'\')\">×</button></td></tr>'}).join('');
-  var evaluation='<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn ghost sm" onclick="showTestLib()">Abrir biblioteca de pruebas</button></div><div class="card"><details class="sugd"><summary><h3>Pruebas sugeridas para '+(senior?'prevención de caídas':esc(a.sport))+'</h3></summary>'+tests.map(function(t,i){return '<div class="crit"><span><b>'+esc(t[0])+'</b><br><span class="hint">'+esc(t[1])+'</span></span><span class="row"><button class="btn ghost sm" onclick="addPrevTest('+i+')">Añadir prueba</button><button class="btn ghost sm" onclick="usePrevTest('+i+')">Ver prueba</button></span></div>'}).join('')+'</details><div id="prev-test-detail" class="hint"></div></div><div class="card"><h3>Registrar resultado de valoración</h3><div class="row"><label class="l" style="flex:1">Fecha<input id="pa-date" type="date" value="'+iso()+'"></label><label class="l" style="flex:2">Prueba<input id="pa-test" placeholder="Selecciona una prueba sugerida o escribe otra" oninput="renderPrevMeasureFields()"></label></div><div id="pa-measure-fields" class="grid2" style="margin-top:10px"><label class="l">Resultado<input id="pa-result" placeholder="Valor obtenido"></label><label class="l">Unidad<input id="pa-unit" placeholder="Unidad"></label></div><label class="l">Protocolo / condiciones<input id="pa-protocol" placeholder="Lado, dispositivo, intentos, condiciones…"></label><label class="l">Observaciones<textarea id="pa-notes" placeholder="Síntomas, calidad de ejecución, comparación con mediciones previas…"></textarea></label><p class="row"><button class="btn" onclick="savePreventionAssessment()">Guardar valoración</button></p></div><div class="card"><h3>Historial de valoraciones</h3>'+(testRows?'<div style="overflow-x:auto"><table class="tb"><tr><th>Fecha</th><th>Prueba</th><th>Resultado</th><th>Asimetría</th><th>Protocolo</th><th>Observaciones</th><th></th></tr>'+testRows+'</table></div>':'<p class="hint">Las valoraciones que registres aparecerán aquí para comparar la evolución.</p>')+'</div>'+preventionReferencesHtml();
+  var summary='<div class="grid2"><div class="card"><h3>Seguimiento</h3><div class="row"><div class="stat"><b>'+assessments.length+'</b><span>Valoraciones</span></div><div class="stat"><b>'+sessions.length+'</b><span>Sesiones</span></div><div class="stat"><b>'+R_(a).items.length+'</b><span>Ejercicios en rutina</span></div></div><p class="hint" style="margin-top:10px">'+(latest?'Última valoración: '+esc(latest.date)+' · '+esc(latest.test)+' · '+esc(latest.result)+(latest.unit?' '+esc(latest.unit):''):'Todavía no hay valoraciones registradas.')+'</p>'+'</div><div class="card"><h3>Objetivo de trabajo</h3><textarea aria-label="Objetivo de trabajo" onchange="updatePreventionProfile(\'goal\',this.value)">'+esc(a.goal||defaultPreventionGoal(a))+'</textarea><button class="btn ghost sm" onclick="setPrevTab(\'eva\')">Ir a evaluación</button></div></div><div class="card"><h3>Antecedentes y observaciones</h3><textarea onchange="updatePreventionProfile(\'prevnotes\',this.value)" placeholder="Antecedentes relevantes, lesiones previas, caídas, actividad habitual…">'+esc(a.prevnotes||'')+'</textarea><p class="row" style="margin-top:8px"><button class="btn sm" onclick="pdfPrevInforme()">Descargar resumen de ficha (PDF)</button></p></div>';
   var session=preventionSessionBody(a);
 
   var history='<div class="card"><h3>Historial del perfil</h3><p>Valoraciones registradas: <b>'+assessments.length+'</b></p><p>Sesiones registradas: <b>'+sessions.length+'</b></p><p>Ejercicios actualmente en la rutina: <b>'+R_(a).items.length+'</b></p><p class="row"><button class="btn sm" onclick="pdfPrevInforme()">Descargar resumen de ficha (PDF)</button></p></div>';
-  var content=tab==='bio'&&!senior?bioView():tab==='eva'?evaluation:tab==='ses'?session:tab==='rut'?rutCard(a):tab==='his'?history:summary;
+  var content=tab==='bio'?bioView():tab==='eva'?prevEval(a):tab==='ses'?session:tab==='rut'?rutCard(a):tab==='his'?history:summary;
   return profile+tb+'<div id="tabpanel" role="tabpanel">'+content+'</div>';
 }
 function setPrevTab(t){S.prevTab=t;render()}
@@ -2966,7 +2962,7 @@ window.toggleBk = function(){
     var a=cur(),x=pend(a)[j],i=allTestLibrary().findIndex(function(t){return t.n===x.n});if(i<0)return;
     baseUse(i);
     setTimeout(function(){
-      var box=a.kind==='prevention'?document.getElementById('pa-measure-fields'):document.getElementById('t-extra');
+      var box=document.getElementById('t-extra');
       if(box){box.scrollIntoView({behavior:'smooth',block:'center'});var first=box.querySelector('[data-qitem]');if(first)first.focus()}
     },30);
   };
@@ -3274,7 +3270,7 @@ window.toggleBk = function(){
   window.render=function(){
     var r=baseRender.apply(this,arguments),a=cur(),tabs=document.querySelector('#main .tabs');
     if(!a||!tabs)return r;
-    var b=document.createElement('button');b.className='tab'+(S.prog?' on':'');b.textContent='Progreso';b.onclick=window.showProgress;tabs.appendChild(b);
+    var b=document.createElement('button');b.className='tab'+(S.prog?' on':'');b.textContent='Progreso';b.onclick=window.showProgress;tabs.appendChild(b);var his=tabs.querySelector('[onclick*="Tab(\'his\')"]');if(his)tabs.appendChild(his);
     tabs.insertAdjacentHTML('beforebegin','<button class="btn ghost sm" style="align-self:flex-end;margin:8px 0" onclick="pdfProfile()">Descargar perfil en PDF</button>');
     if(S.prog){
       [].forEach.call(tabs.querySelectorAll('button'),function(x){if(x!==b)x.classList.remove('on')});
@@ -4405,7 +4401,7 @@ window.fxMap=M;
 function list(q,v){return M[q+'|'+v]||M[q]||[]}
 window.fxRut=function(el){var f=libFind(el.dataset.n),a=cur();R_(a).items.push({n:el.dataset.n,e:f?f.e:'',sr:'',v:''});save();el.disabled=true;el.textContent='Añadido a la rutina ✓'};
 function ex(n){var f=libFind(n);if(!f)return '';var m=Object.keys(f.m||{}).map(function(k){return MUSC[k]||k}).join(', ');return '<details class="fx"><summary>'+esc(n)+'</summary><p>'+esc(f.e)+'</p><p class="hint"><b>Músculos:</b> '+esc(m)+'</p><button type="button" class="btn ghost sm" data-n="'+esc(n)+'" onclick="fxRut(this)">Añadir a la rutina</button></details>'}
-var base=window.bioView;window.bioView=function(){var h=base(),a=cur(),l=(a.funcExams||[]).slice().sort(function(x,y){return x.d.localeCompare(y.d)||x.id.localeCompare(y.id)});if(!l.length)return h;
+var base=window.bioView;window.bioView=function(){var h=base(),a=cur(),l=(a.funcExams||[]).slice().sort(function(x,y){return x.d.localeCompare(y.d)||x.id.localeCompare(y.id)});if(!l.length||a.profileType==='senior')return h;
  var e=l[l.length-1],f=fxFinds(e.v),pain=false,cards=Object.keys(f).map(function(k){var q=k.split('|')[1];if(q==='Dolor'){pain=true;return ''}return '<details class="fx"><summary><b>'+esc(f[k])+'</b></summary>'+list(q,e.v[k]).map(ex).join('')+'</details>'}).join('');
  return h+'<div class="card"><h3>Ejercicios sugeridos</h3><p class="hint">Según el último examen ('+fd(e.d)+'). Son propuestas: elige y ajusta según la persona.</p>'+(pain?'<div class="warn">Se marcó dolor. Valóralo antes de cargar esa zona o ese gesto.</div>':'')+(cards||'<p>No hay déficits con ejercicios que sugerir.</p>')+'</div>'};
 })();</script>
@@ -4437,5 +4433,63 @@ window.fxNuevos=L.length;render();
 <style id="egoki-panel-izq">#actbtn{color:#0F251B!important;-webkit-text-fill-color:#0F251B}
 @media screen and (max-width:760px){body #actpanel{left:0!important;right:auto!important}body #actpanel[hidden]{transform:translateX(-105%)!important}}
 </style>
+<script id="evaluacion-prevencion">
+(function(){
+  function prev(){var a=cur();return a&&a.kind==='prevention'?a:null}
+  /* Lee una valoración de prevención con el formato de las pruebas de readaptación */
+  function toT(x){
+    var t={id:x.id,n:x.test,d:x.date,u:x.unit||'',questionnaire:x.questionnaire||null,les:x.les||'',dir:x.dir||'',reps:x.tReps,agg:x.agg},q=x.measurements||{};
+    var l=q.l!=null?q.l:q.left!=null?q.left:q.izq,r=q.r!=null?q.r:q.right!=null?q.right:q.der;
+    if(x.questionnaire)t.m='questionnaire';
+    else if(l!=null&&r!=null){t.m='pair';t.lr=1;t.h=l;t.i=r}
+    else if(q.healthy!=null&&q.injured!=null){t.m='pair';t.h=q.healthy;t.i=q.injured}
+    else if(q.value!=null){t.m='single';t.v=q.value}
+    else{t.m='yn';t.r=String(x.result==null?'':x.result)+(x.unit?' '+x.unit:'')}
+    return t;
+  }
+  function fromT(t){
+    var m={},res=t.r||'';
+    if(t.m==='pair'){m={l:t.h,r:t.i};res='Izq. '+t.h+' · der. '+t.i}
+    else if(t.m==='single'){m={value:t.v};res=String(t.v)}
+    else if(t.questionnaire)res=t.questionnaire.score||'Cuestionario';
+    return {id:String(Date.now())+Math.random().toString(36).slice(2,6),date:t.d,test:t.n,unit:t.u||'',result:res,measurements:m,questionnaire:t.questionnaire||null,measurementType:t.m,les:t.les,dir:t.dir,tReps:t.reps,agg:t.agg};
+  }
+  function list(a){return (a.prevAssessments||[]).map(toT)}
+  /* Ejecuta una función de readaptación con las valoraciones del perfil como pruebas */
+  function withTests(a,tests,fn){var had='tests' in a,old=a.tests;a.tests=tests;try{return fn()}finally{if(had)a.tests=old;else delete a.tests}}
+
+  window.prevEval=function(a){
+    var T=list(a),tests=preventionTestsFor(a);
+    var sug='<details class="sugd" ontoggle="S.tso=this.open"'+(S.tso?' open':'')+'><summary><h3>Pruebas sugeridas para '+(a.profileType==='senior'?'prevención de caídas':esc(a.sport))+'</h3></summary>'+tests.map(function(t,i){return '<div class="crit"><span><b>'+esc(t[0])+'</b><br><span class="hint">'+esc(t[1])+'</span></span><span class="row"><button class="btn ghost sm" onclick="fillT('+i+')">Usar</button><button class="btn ghost sm" onclick="usePrevTest('+i+')">Ver prueba</button></span></div>'}).join('')+'<div id="prev-test-detail" class="hint"></div></details>';
+    return '<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn ghost sm" onclick="showTestLib()">Biblioteca de pruebas</button></div>'+testsCard(a,T,evoHtml(T,a),sug);
+  };
+
+  var add=window.addT,del=window.delT,again=window.repeatTest,fill=window.fillT,last=window.lastT;
+  window.addT=function(){
+    var a=prev();if(!a)return add.apply(this,arguments);
+    var nuevas=[],render0=window.render,save0=window.save;
+    window.render=window.save=function(){};
+    try{withTests(a,nuevas,function(){add()})}finally{window.render=render0;window.save=save0}
+    if(!nuevas.length)return;
+    a.prevAssessments=(a.prevAssessments||[]).concat(nuevas.map(fromT));save();render();
+  };
+  window.delT=function(i){
+    var a=prev();if(!a)return del.apply(this,arguments);
+    a.prevAssessments.splice(i,1);save();render();
+  };
+  window.repeatTest=function(i){
+    var a=prev();if(!a)return again.apply(this,arguments);
+    withTests(a,list(a),function(){again(i)});
+  };
+  window.fillT=function(i){
+    var a=prev();if(!a)return fill.apply(this,arguments);
+    var n=preventionTestsFor(a)[i][0],m=measureFor(n);
+    openTestForm();$('#tn').value=n;$('#tm').value=m.m;$('#tu').value=m.u||'';modeUI();
+    $('#t-extra').innerHTML=questionnaireFieldsHtml(n);
+  };
+  window.lastT=function(a){return last(a&&a.kind==='prevention'?{tests:list(a)}:a)};
+})();
+</script>
+<style id="fecha-movil">@media (max-width:760px){#main input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;text-align:left}#main input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}}</style>
 </body>
 </html>
