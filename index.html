@@ -3018,7 +3018,7 @@ window.toggleBk = function(){
 <script id="07-rutina-y-sesiones">
 (function(){
   var baseRender=window.render;
-  function history(a){return a.kind==='prevention'?(a.prevSessions||[]).map(function(x){return {d:x.date,x:x.activity,r:x.rpe,p:x.pain,n:x.notes}}):(a.sess||[])}
+  function history(a){return a.kind==='prevention'?(a.prevSessions||[]).map(function(x){return {d:x.date,x:x.activity,r:x.rpe,p:x.pain,n:x.notes,exercises:x.exercises}}):(a.sess||[])}
   function val(v){return v!==''&&v!=null}
   function scale(id,label){return '<label class="l">'+label+'<select id="'+id+'"><option value="">Sin dato</option>'+[0,1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option>'+n+'</option>'}).join('')+'</select></label>'}
   window.openTraining=function(){var f=document.getElementById('tr-form');if(!f)return;
@@ -3062,7 +3062,7 @@ window.toggleBk = function(){
       [].forEach.call(c.querySelectorAll('[data-rf],[data-rut-u]'),function(el){el.addEventListener('change',guardar)});
     });
     card.insertAdjacentHTML('afterend','<div class="card"><h3>¿Qué quieres hacer con esta rutina?</h3><div class="row" style="flex-wrap:wrap;gap:10px"><button class="btn" onclick="openTraining()">Registrar entrenamiento</button><button class="btn ghost" onclick="showRut()">PDF para enviar</button></div><div id="tr-form" hidden><div class="pfields"><label class="l">Fecha<input id="tr-d" type="date" value="'+iso()+'"></label>'+scale('tr-r','RPE (0-10)')+scale('tr-p','Dolor (0-10)')+'</div><p><b>Lo que ha hecho</b></p>'+R_(a).items.filter(function(x){return x.n}).map(function(x,i){var u=exUnit(x),q=exPrefill(x),off=exHasKg(u)?'':' hidden style="display:none"';return '<div class="pfields"><span>'+esc(x.n)+'</span><label class="l">Series<input type="number" min="0" id="tx-s'+i+'" value="'+q[0]+'"></label><label class="l">Medida'+exUnitSelect(u,'id="tx-u'+i+'"')+'</label><label class="l"><span data-u-label>'+(exIsSec({u:u})?'Segundos':'Reps')+'</span><input type="number" min="0" id="tx-r'+i+'" value="'+q[1]+'"></label><label class="l" data-u-kg'+off+'>Kg<input type="number" min="0" step="any" id="tx-k'+i+'"></label></div>'}).join('')+'<textarea id="tr-n" placeholder="Notas (opcional)" aria-label="Notas" style="margin-top:10px"></textarea><button class="btn" onclick="saveTraining()">Guardar entrenamiento</button></div></div><details class="card"'+(S.trOpen?' open':'')+' ontoggle="S.trOpen=this.open"><summary style="cursor:pointer"><b>Entrenamientos registrados</b> <span class="hint">· '+list.length+'</span></summary>'+(list.length?list.map(function(x,i){
-      var ex=(x.exercises||[]).map(function(e){return esc(e.n)+(e.sr?' ('+esc(e.sr)+')':'')}).join(' · ');
+      var ex=(x.exercises||[]).map(function(e){var d=e.sets||e.reps?(e.sets||'?')+'×'+(e.reps||'?')+(exIsSec(e)?' s':''):(e.sr||'');if(e.load&&exHasKg(exUnit(e)))d+=(d?' · ':'')+e.load+' kg';return esc(e.n)+(d?' ('+esc(d)+')':'')}).join(' · ');
       return '<div class="ses"><div class="row" style="justify-content:space-between;align-items:flex-start"><span style="flex:1;min-width:0"><b>'+fd(x.d)+'</b> · '+esc(x.x||'')+(val(x.r)?' · RPE '+esc(String(x.r)):'')+(val(x.p)?' · Dolor '+esc(String(x.p)):'')+(ex?'<br><span class="hint">'+ex+'</span>':'')+(x.n?'<br>'+esc(x.n):'')+'</span><button class="x" aria-label="Eliminar" onclick="dropTraining('+i+')">×</button></div></div>'}).join(''):'<p class="hint">Todavía no hay entrenamientos.</p>')+'</details>');
     return r;
   };
